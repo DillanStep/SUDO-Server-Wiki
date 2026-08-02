@@ -71,6 +71,12 @@ if ($SkipImport) {
 # --- 2. Build --------------------------------------------------------------
 
 Step 'Building site'
+
+# docfx does not prune its output directory. Without this, a file deleted from
+# source stays in _site and keeps getting published indefinitely - which is
+# exactly how a removed image survived three deploys.
+if (Test-Path $siteDir) { Remove-Item $siteDir -Recurse -Force }
+
 $docfx = Get-Command docfx -ErrorAction SilentlyContinue
 if (-not $docfx) {
     $candidate = Join-Path $HOME '.dotnet/tools/docfx'
