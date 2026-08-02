@@ -2,8 +2,8 @@
    SUDO DayZ - theme for the DocFX "modern" template.
 
    Two complete looks, not one look with a dark switch:
-     dark  = night ops. Near-black olive, phosphor-green accents.
-     light = field manual. Warm paper, stamped-ink olive.
+     dark  = night ops. Near-black charcoal, arterial red accents.
+     light = field manual. Warm paper, stamped-ink oxblood.
 
    The modern template is Bootstrap 5 and drives themes off [data-bs-theme] on
    <html>, so everything is expressed as custom properties per theme and the
@@ -13,9 +13,12 @@
 /* ---------------------------------------------------------------- tokens -- */
 
 :root {
-  --sudo-olive:      #7f9c2f;
-  --sudo-olive-lit:  #a8cc42;
-  --sudo-rust:       #c0562f;
+  --sudo-red:        #8e1c22;   /* oxblood, for light surfaces */
+  --sudo-red-lit:    #e0353c;   /* arterial, for fills and rules */
+  /* Lighter still, for small red text on dark. --sudo-red-lit measured 4.05:1
+     against the hero photo, under the 4.5:1 AA floor for text this size. */
+  --sudo-red-bright: #ef5a60;
+  --sudo-rust:       #b0442a;
   --sudo-amber:      #d99a2b;
 
   --sudo-display: "Oswald", "Arial Narrow", "Roboto Condensed",
@@ -30,56 +33,62 @@
 
 /* --- dark: night ops --- */
 [data-bs-theme="dark"] {
-  --bs-body-bg:        #0c0e09;
-  --bs-body-color:     #c9cdba;
-  --bs-emphasis-color: #eef0e4;
-  --bs-secondary-color: #868b74;
-  --bs-border-color:   #262a1c;
+  --bs-body-bg:        #0b0a0a;
+  --bs-body-color:     #cbc6c4;
+  --bs-emphasis-color: #f1eeec;
+  --bs-secondary-color: #8b8280;
+  --bs-border-color:   #2b2424;
 
-  --bs-link-color:            var(--sudo-olive-lit);
-  --bs-link-hover-color:      #c2e35c;
-  --bs-link-color-rgb:        168, 204, 66;
-  --bs-link-hover-color-rgb:  194, 227, 92;
+  --bs-link-color:            #ef5a60;
+  --bs-link-hover-color:      #ff7a7f;
+  --bs-link-color-rgb:        239, 90, 96;
+  --bs-link-hover-color-rgb:  255, 122, 127;
 
-  --sudo-panel:      #12150e;
-  --sudo-panel-2:    #171b11;
-  --sudo-line:       #262a1c;
-  --sudo-line-soft:  #1c2015;
-  --sudo-ink:        #c9cdba;
-  --sudo-ink-dim:    #868b74;
-  --sudo-accent:     var(--sudo-olive-lit);
-  --sudo-chip-bg:    #1a1f12;
-  --sudo-chip-ink:   #b9d466;
-  --sudo-header-bg:  rgba(10, 12, 7, 0.92);
-  --sudo-shadow:     0 1px 0 rgba(255,255,255,0.03), 0 8px 24px rgba(0,0,0,0.5);
-  --sudo-grit:       0.035;
+  --sudo-panel:      #141111;
+  --sudo-panel-2:    #1b1616;
+  --sudo-line:       #2b2424;
+  --sudo-line-soft:  #201a1a;
+  --sudo-ink:        #cbc6c4;
+  --sudo-ink-dim:    #8b8280;
+  --sudo-accent:     var(--sudo-red-lit);
+  --sudo-accent-hi:  var(--sudo-red-bright);   /* hover, one step brighter */
+  /* Driven separately from --sudo-accent so tints can be composed with
+     rgba(var(--sudo-accent-rgb), a) instead of hardcoding the channels. */
+  --sudo-accent-rgb: 224, 53, 60;
+  --sudo-chip-bg:    #1f1616;
+  --sudo-chip-ink:   #f08a8e;
+  --sudo-header-bg:  rgba(8, 7, 7, 0.92);
+  --sudo-shadow:     0 1px 0 rgba(255,255,255,0.03), 0 8px 24px rgba(0,0,0,0.6);
+  --sudo-grit:       0.030;
 }
 
 /* --- light: field manual --- */
 [data-bs-theme="light"], :root:not([data-bs-theme]) {
-  --bs-body-bg:        #f3f2ea;
-  --bs-body-color:     #2b2d24;
-  --bs-emphasis-color: #14160f;
-  --bs-secondary-color: #6a6d5c;
-  --bs-border-color:   #d3d2c2;
+  --bs-body-bg:        #f4f1ef;
+  --bs-body-color:     #2a2422;
+  --bs-emphasis-color: #16110f;
+  --bs-secondary-color: #6b6260;
+  --bs-border-color:   #d8cfcd;
 
-  --bs-link-color:            #5d7420;
-  --bs-link-hover-color:      #3f5211;
-  --bs-link-color-rgb:        93, 116, 32;
-  --bs-link-hover-color-rgb:  63, 82, 17;
+  --bs-link-color:            #8e1c22;
+  --bs-link-hover-color:      #6b1218;
+  --bs-link-color-rgb:        142, 28, 34;
+  --bs-link-hover-color-rgb:  107, 18, 24;
 
-  --sudo-panel:      #eae9dd;
-  --sudo-panel-2:    #e2e1d2;
-  --sudo-line:       #d3d2c2;
-  --sudo-line-soft:  #dedcce;
-  --sudo-ink:        #2b2d24;
-  --sudo-ink-dim:    #6a6d5c;
-  --sudo-accent:     #5d7420;
-  --sudo-chip-bg:    #e4e3d4;
-  --sudo-chip-ink:   #4a5c1a;
-  --sudo-header-bg:  rgba(243, 242, 234, 0.92);
+  --sudo-panel:      #eae4e2;
+  --sudo-panel-2:    #e1dad8;
+  --sudo-line:       #d8cfcd;
+  --sudo-line-soft:  #e2dbd9;
+  --sudo-ink:        #2a2422;
+  --sudo-ink-dim:    #6b6260;
+  --sudo-accent:     var(--sudo-red);
+  --sudo-accent-hi:  var(--sudo-red-lit);      /* hover, one step brighter */
+  --sudo-accent-rgb: 142, 28, 34;
+  --sudo-chip-bg:    #e6dedc;
+  --sudo-chip-ink:   #7a171d;
+  --sudo-header-bg:  rgba(244, 241, 239, 0.92);
   --sudo-shadow:     0 1px 2px rgba(0,0,0,0.06), 0 6px 18px rgba(0,0,0,0.07);
-  --sudo-grit:       0.025;
+  --sudo-grit:       0.022;
 }
 
 /* ------------------------------------------------------------------ base -- */
@@ -91,8 +100,8 @@ body {
   /* Faint diagonal grain so large dark areas aren't dead flat. */
   background-image: repeating-linear-gradient(
     135deg,
-    rgba(127, 156, 47, var(--sudo-grit)) 0px,
-    rgba(127, 156, 47, var(--sudo-grit)) 1px,
+    rgba(var(--sudo-accent-rgb), var(--sudo-grit)) 0px,
+    rgba(var(--sudo-accent-rgb), var(--sudo-grit)) 1px,
     transparent 1px,
     transparent 5px
   );
@@ -100,8 +109,8 @@ body {
 }
 
 ::selection {
-  background: var(--sudo-olive);
-  color: #0c0e09;
+  background: var(--sudo-accent);
+  color: #0b0a0a;
 }
 
 /* Scrollbars, so the long price tables don't ship a bright default bar. */
@@ -124,7 +133,7 @@ header.bg-body {
   background: var(--sudo-header-bg) !important;
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--sudo-line) !important;
-  box-shadow: 0 1px 0 rgba(168, 204, 66, 0.12);
+  box-shadow: 0 1px 0 rgba(var(--sudo-accent-rgb), 0.12);
   position: sticky;
   top: 0;
   z-index: 1030;
@@ -159,7 +168,10 @@ header.bg-body {
   color: var(--sudo-ink-dim);
   border-bottom: 2px solid transparent;
   padding-bottom: 0.15rem;
-  transition: color 0.14s ease, border-color 0.14s ease;
+  /* Colour is not transitioned: Chromium will not re-resolve a transitioned
+     property when its custom property changes, which strands accent colours
+     on the previous theme after a theme toggle. */
+  transition: none;
 }
 #navbar .nav-link:hover,
 #navbar .nav-link.active {
@@ -177,7 +189,7 @@ header.bg-body {
 }
 #search-query:focus {
   border-color: var(--sudo-accent);
-  box-shadow: 0 0 0 2px rgba(168, 204, 66, 0.16);
+  box-shadow: 0 0 0 2px rgba(var(--sudo-accent-rgb), 0.16);
   background: var(--sudo-panel-2);
 }
 #search-query::placeholder { color: var(--sudo-ink-dim); }
@@ -198,7 +210,10 @@ header.bg-body {
   padding: 0.24rem 0.6rem;
   border-left: 2px solid transparent;
   border-radius: 0;
-  transition: color 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+  /* Colour is not transitioned: Chromium will not re-resolve a transitioned
+     property when its custom property changes, which strands accent colours
+     on the previous theme after a theme toggle. */
+  transition: none;
 }
 
 #toc a:hover {
@@ -378,8 +393,8 @@ article table.table > tbody > tr > td {
   vertical-align: top;
 }
 
-article table.table > tbody > tr:nth-child(even) { background-color: rgba(127, 156, 47, 0.05); }
-article table.table > tbody > tr:hover { background-color: rgba(127, 156, 47, 0.12); }
+article table.table > tbody > tr:nth-child(even) { background-color: rgba(var(--sudo-accent-rgb), 0.05); }
+article table.table > tbody > tr:hover { background-color: rgba(var(--sudo-accent-rgb), 0.12); }
 article table.table > tbody > tr:last-child > td { border-bottom: 0; }
 
 /* Price columns read far faster right-aligned and tabular - but only on price
@@ -403,9 +418,12 @@ article details {
   background: var(--sudo-panel);
   margin: 0.6rem 0;
   padding: 0 1rem;
-  transition: border-color 0.14s ease;
+  /* Colour is not transitioned: Chromium will not re-resolve a transitioned
+     property when its custom property changes, which strands accent colours
+     on the previous theme after a theme toggle. */
+  transition: none;
 }
-article details:hover { border-left-color: var(--sudo-olive-lit); }
+article details:hover { border-left-color: var(--sudo-accent-hi); }
 article details[open] { padding-bottom: 0.75rem; background: transparent; }
 
 article details > summary {
@@ -466,56 +484,119 @@ article details > summary h3 {
 
 .hero {
   position: relative;
+  isolation: isolate;
   margin: -1rem 0 2.5rem;
-  padding: 3.2rem 2rem 2.6rem;
+  padding: 5.5rem 2.2rem 3rem;
+  min-height: 340px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
   border: 1px solid var(--sudo-line);
   border-radius: var(--sudo-radius);
-  background:
-    linear-gradient(180deg, rgba(127,156,47,0.10), transparent 60%),
-    var(--sudo-panel);
   overflow: hidden;
+  /* This file is served from /public/main.css, so images/ is one level up.
+     Anchored right so the DAYZ wordmark baked into the artwork stays visible
+     while the copy sits over the darkened left side. */
+  background: #0b0a0a url("../images/hero.jpg") center right / cover no-repeat;
 }
-/* Oversized prompt glyph bled into the corner as a watermark. */
+
+/* Scrim. The source art is a bright, hazy daytime scene - white text on it
+   raw is unreadable, so this lays a hard left-to-right darkening over the
+   photo and a bottom fade into the page. ::before rather than a background
+   layer so the two gradients can be tuned independently of the image. */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg,
+      rgba(11, 10, 10, 0.94) 0%,
+      rgba(11, 10, 10, 0.86) 38%,
+      rgba(11, 10, 10, 0.45) 68%,
+      rgba(11, 10, 10, 0.25) 100%),
+    linear-gradient(0deg,
+      rgba(11, 10, 10, 0.85) 0%,
+      rgba(11, 10, 10, 0.15) 55%,
+      rgba(11, 10, 10, 0.35) 100%);
+}
+
+/* Red wash, so the artwork reads as part of the theme rather than a stock
+   photo dropped in. Multiply keeps the shadows black instead of muddy grey. */
 .hero::after {
   content: "";
   position: absolute;
-  right: -2%;
-  bottom: -22%;
-  width: 30%;
-  min-width: 220px;
-  aspect-ratio: 1 / 1;
-  /* This file is served from /public/main.css, so images/ is one level up. */
-  background: url("../images/glyph.png") right bottom / contain no-repeat;
-  opacity: 0.08;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(115deg,
+    rgba(var(--sudo-accent-rgb), 0.30) 0%,
+    rgba(var(--sudo-accent-rgb), 0.10) 45%,
+    transparent 75%);
+  mix-blend-mode: multiply;
   pointer-events: none;
 }
-/* The glyph is near-white, which vanishes on the light theme's paper. */
-[data-bs-theme="light"] .hero::after { filter: invert(1); opacity: 0.07; }
 
+/* Accent rule along the bottom edge of the cover. */
+.hero {
+  box-shadow: inset 0 -3px 0 var(--sudo-accent);
+}
+
+/* The cover is dark in BOTH themes, so everything inside it is pinned to light
+   ink rather than inheriting theme tokens - otherwise light mode renders dark
+   text on a dark photograph. */
 .hero .kicker {
   font-family: var(--sudo-display);
   text-transform: uppercase;
   letter-spacing: 0.3em;
   font-size: 0.75rem;
-  color: var(--sudo-accent);
+  color: var(--sudo-red-bright);
   margin-bottom: 0.5rem;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
 }
 .hero h1 {
-  font-size: clamp(2.2rem, 6vw, 3.4rem);
-  line-height: 1;
+  font-size: clamp(2.4rem, 7vw, 4rem);
+  line-height: 0.95;
   margin: 0 0 0.75rem;
   border: 0;
   padding: 0;
+  color: #f7f4f2;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75);
 }
 .hero h1::after { display: none; }
 .hero .hero-sub {
-  max-width: 46ch;
-  color: var(--sudo-ink-dim);
+  max-width: 42ch;
+  color: rgba(255, 255, 255, 0.80);
   font-size: 1.03rem;
   margin-bottom: 1.5rem;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
 }
 
 .hero-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+
+/* Secondary buttons sit on the photo, so they need to be glass rather than
+   the opaque panel fill used elsewhere. */
+.hero .btn-sudo {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #f7f4f2;
+  backdrop-filter: blur(3px);
+}
+.hero .btn-sudo:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: #fff;
+  color: #fff;
+}
+.hero .btn-sudo.primary {
+  background: var(--sudo-red-lit);
+  border-color: var(--sudo-red-lit);
+  color: #14090a;
+  backdrop-filter: none;
+}
+.hero .btn-sudo.primary:hover {
+  background: #f04a50;
+  border-color: #f04a50;
+  color: #14090a;
+}
 
 .btn-sudo {
   display: inline-block;
@@ -529,7 +610,10 @@ article details > summary h3 {
   border-radius: var(--sudo-radius);
   color: var(--bs-emphasis-color);
   background: var(--sudo-panel-2);
-  transition: all 0.14s ease;
+  /* Colour is not transitioned: Chromium will not re-resolve a transitioned
+     property when its custom property changes, which strands accent colours
+     on the previous theme after a theme toggle. */
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
 }
 .btn-sudo:hover {
   border-color: var(--sudo-accent);
@@ -540,13 +624,13 @@ article details > summary h3 {
 .btn-sudo.primary {
   background: var(--sudo-accent);
   border-color: var(--sudo-accent);
-  color: #0c0e09;
+  color: #0b0a0a;
 }
 .btn-sudo.primary:hover {
-  background: var(--sudo-olive-lit);
-  border-color: var(--sudo-olive-lit);
-  color: #0c0e09;
-  box-shadow: 0 4px 16px rgba(168, 204, 66, 0.25);
+  background: var(--sudo-accent-hi);
+  border-color: var(--sudo-accent-hi);
+  color: #0b0a0a;
+  box-shadow: 0 4px 16px rgba(var(--sudo-accent-rgb), 0.30);
 }
 
 /* Card grid of entry points. */
@@ -562,13 +646,16 @@ article details > summary h3 {
   border-radius: var(--sudo-radius);
   background: var(--sudo-panel);
   padding: 1.1rem 1.15rem 1.25rem;
-  transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+  /* border-color is deliberately NOT transitioned. Its value comes from a
+     custom property, and Chromium will not re-resolve a transitioned property
+     when the underlying variable changes - so toggling the theme left these
+     borders stuck on the previous theme's red. */
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
 }
 .card-sudo:hover {
   transform: translateY(-2px);
   box-shadow: var(--sudo-shadow);
-  border-color: var(--sudo-line);
-  border-top-color: var(--sudo-olive-lit);
+  border-top-color: var(--sudo-accent-hi);
 }
 .card-sudo h3 {
   font-family: var(--sudo-display);
@@ -672,8 +759,22 @@ footer {
   article table.table > thead > tr > th { font-size: 0.72rem; padding: 0.5rem 0.6rem; }
   article table.table > tbody > tr > td { padding: 0.36rem 0.6rem; }
   .table-responsive { max-height: 24rem; }
-  .hero { padding: 2.2rem 1.2rem 2rem; }
-  .hero::after { opacity: 0.05; }
+  .hero {
+    padding: 3.5rem 1.2rem 2rem;
+    min-height: 260px;
+    /* Narrow viewports crop hard to the right, which would leave the copy
+       sitting on the survivor. Pull the framing back toward centre. */
+    background-position: center center;
+  }
+  /* The horizontal scrim is tuned for a wide crop; on mobile the text spans
+     the full width, so darken evenly instead. */
+  .hero::before {
+    background:
+      linear-gradient(0deg,
+        rgba(11, 10, 10, 0.92) 0%,
+        rgba(11, 10, 10, 0.55) 60%,
+        rgba(11, 10, 10, 0.45) 100%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

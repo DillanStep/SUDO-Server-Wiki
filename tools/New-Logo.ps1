@@ -39,12 +39,12 @@ New-Item -ItemType Directory -Path $OutputPath -Force | Out-Null
 
 # --- palette (matches templates/sudo/public/main.css) -----------------------
 $Pal = @{
-    Plate  = [System.Drawing.Color]::FromArgb(255, 18, 21, 14)
-    Edge   = [System.Drawing.Color]::FromArgb(255, 58, 65, 40)
-    Olive  = [System.Drawing.Color]::FromArgb(255, 168, 204, 66)
-    Ink    = [System.Drawing.Color]::FromArgb(255, 232, 234, 217)
-    Dim    = [System.Drawing.Color]::FromArgb(255, 139, 144, 116)
-    Rust   = [System.Drawing.Color]::FromArgb(255, 192, 86, 47)
+    Plate  = [System.Drawing.Color]::FromArgb(255, 20, 17, 17)
+    Edge   = [System.Drawing.Color]::FromArgb(255, 62, 44, 44)
+    Accent = [System.Drawing.Color]::FromArgb(255, 224,  53,  60)
+    Ink    = [System.Drawing.Color]::FromArgb(255, 241, 238, 236)
+    Dim    = [System.Drawing.Color]::FromArgb(255, 139, 130, 128)
+    Rust   = [System.Drawing.Color]::FromArgb(255, 176,  68,  42)
 }
 
 function New-Canvas([int]$w, [int]$h) {
@@ -146,17 +146,17 @@ $g.FillPath((New-Object System.Drawing.SolidBrush $Pal.Plate), $plate)
 $edgePen = New-Object System.Drawing.Pen $Pal.Edge, ($S * 0.022)
 $g.DrawPath($edgePen, $plate)
 
-# Olive keyline just inside the edge - the "stamped" detail.
+# Accent keyline just inside the edge - the "stamped" detail.
 $inner = New-ChamferPath ($inset + $S*0.055) ($inset + $S*0.055) `
                          ($S - ($inset + $S*0.055)*2) ($S - ($inset + $S*0.055)*2) ($S * 0.115)
-$innerPen = New-Object System.Drawing.Pen $Pal.Olive, ($S * 0.009)
-$innerPen.Color = [System.Drawing.Color]::FromArgb(90, $Pal.Olive)
+$innerPen = New-Object System.Drawing.Pen $Pal.Accent, ($S * 0.009)
+$innerPen.Color = [System.Drawing.Color]::FromArgb(90, $Pal.Accent)
 $g.DrawPath($innerPen, $inner)
 
 # Nudged left of centre because the prompt group is visually weighted right by
 # the cursor bar. No wear marks or extra detail here - the mark has to survive
 # being rendered at 16px in a browser tab.
-Draw-Prompt $g ($S * 0.48) ($S * 0.44) ($S * 0.48) $Pal.Olive $Pal.Ink
+Draw-Prompt $g ($S * 0.48) ($S * 0.44) ($S * 0.48) $Pal.Accent $Pal.Ink
 
 $g.Dispose()
 $c.Bitmap.Save((Join-Path $OutputPath 'mark.png'), [System.Drawing.Imaging.ImageFormat]::Png)
@@ -215,20 +215,20 @@ $edgePen = New-Object System.Drawing.Pen $Pal.Edge, 12
 $g.DrawPath($edgePen, $plate)
 
 # Prompt mark on the left, with a divider rule separating it from the wordmark.
-Draw-Prompt $g 210 ($H * 0.47) 210 $Pal.Olive $Pal.Ink
+Draw-Prompt $g 210 ($H * 0.47) 210 $Pal.Accent $Pal.Ink
 
 $rulePen = New-Object System.Drawing.Pen ([System.Drawing.Color]::FromArgb(110, $Pal.Edge)), 4
 $g.DrawLine($rulePen, 350, 96, 350, ($H - 96))
 
 $brushInk   = New-Object System.Drawing.SolidBrush $Pal.Ink
 $brushDim   = New-Object System.Drawing.SolidBrush $Pal.Dim
-$brushOlive = New-Object System.Drawing.SolidBrush $Pal.Olive
+$brushAccent = New-Object System.Drawing.SolidBrush $Pal.Accent
 
 Draw-Tracked $g 'SUDO' $fontMain $brushInk $textX 88 14
 
-# Olive rule under the wordmark, matching the width of the tracked subtitle.
+# Accent rule under the wordmark, matching the width of the tracked subtitle.
 $subWidth = $wSub
-$g.FillRectangle($brushOlive, [float]$textX, [float]292, [float]$subWidth, [float]6)
+$g.FillRectangle($brushAccent, [float]$textX, [float]292, [float]$subWidth, [float]6)
 
 Draw-Tracked $g 'DAYZ SERVERS' $fontSub $brushDim $textX 308 17
 
