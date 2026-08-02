@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "docs",
+      "runtimeExecutable": "docfx",
+      "runtimeArgs": ["serve", "_site", "--port", "8080"],
+      "port": 8080
+    }
+  ]
+}

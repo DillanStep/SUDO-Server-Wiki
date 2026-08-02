@@ -1,0 +1,77 @@
+name: Build and deploy docs
+
+on:
+  # Changes to this repo (template, styling, articles, importer).
+  push:
+    branches: [main]
+  # GitHub fires "gollum" whenever a wiki page is created or edited, so editing
+  # the wiki republishes the site without anyone touching this repo.
+  gollum:
+  # Manual rebuild from the Actions tab.
+  workflow_dispatch:
+  # Backstop, in case a gollum event is ever missed.
+  schedule:
+    - cron: "0 4 * * *"
+
+env:
+  # Pinned so a docfx release can't change the published site on its own.
+  DOCFX_VERSION: "2.78.5"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Never let two deploys race. Don't cancel an in-flight one, or Pages can be
+# left serving a half-uploaded artifact.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout docs repo
+        uses: actions/checkout@v4
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Cache the docfx tool
+        uses: actions/cache@v4
+        with:
+          path: ~/.dotnet/tools
+          key: docfx-${{ runner.os }}-${{ env.DOCFX_VERSION }}
+
+      - name: Install docfx
+        run: |
+          if [ ! -f "$HOME/.dotnet/tools/docfx" ]; then
+            dotnet tool install -g docfx --version "$DOCFX_VERSION"
+          fi
+          echo "$HOME/.dotnet/tools" >> "$GITHUB_PATH"
+
+      - name: Import the wiki
+        shell: pwsh
+        run: ./tools/Import-Wiki.ps1
+
+      - name: Build site
+        run: docfx docfx.json
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

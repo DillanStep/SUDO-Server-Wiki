@@ -1,0 +1,10 @@
+- name: Home
+  href: index.md
+- name: Server Wiki
+  href: docs/
+  homepage: docs/home.md
+- name: Articles
+  href: articles/
+  homepage: articles/changelog.md
+- name: Wiki on GitHub
+  href: https://github.com/DillanStep/SUDO-Server-Wiki/wiki

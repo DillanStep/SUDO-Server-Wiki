@@ -1,0 +1,48 @@
+{
+  "$schema": "https://raw.githubusercontent.com/dotnet/docfx/main/schemas/docfx.schema.json",
+  "build": {
+    "content": [
+      {
+        "files": [ "index.md", "toc.yml" ]
+      },
+      {
+        "files": [ "**/*.{md,yml}" ],
+        "src": "docs",
+        "dest": "docs"
+      },
+      {
+        "files": [ "**/*.{md,yml}" ],
+        "src": "articles",
+        "dest": "articles"
+      }
+    ],
+    "resource": [
+      {
+        "files": [ "images/**", "favicon.ico", "CNAME" ],
+        "exclude": [ "_site/**" ]
+      }
+    ],
+    "output": "_site",
+    "template": [ "default", "modern", "templates/sudo" ],
+    "globalMetadata": {
+      "_appName": "SUDO Servers",
+      "_appTitle": "SUDO DayZ Server Wiki",
+      "_appLogoPath": "images/logo.png",
+      "_appFaviconPath": "images/favicon.png",
+      "_appFooter": "SUDO DayZ Servers &middot; Generated from the <a href=\"https://github.com/DillanStep/SUDO-Server-Wiki/wiki\">server wiki</a>",
+      "_enableSearch": true,
+      "_enableNewTab": true,
+      "_disableContribution": false,
+      "_gitContribute": {
+        "repo": "https://github.com/DillanStep/SUDO-Server-Wiki",
+        "branch": "main"
+      },
+      "pdf": false
+    },
+    "globalMetadataFiles": [],
+    "fileMetadataFiles": [],
+    "postProcessors": [ "ExtractSearchIndex" ],
+    "keepFileLink": false,
+    "disableGitFeatures": false
+  }
+}

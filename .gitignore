@@ -1,0 +1,21 @@
+# DocFX build output
+_site/
+api/
+obj/
+.optemp/
+log.txt
+
+# Imported wiki content.
+#
+# docs/ is regenerated from the GitHub wiki on every build by
+# tools/Import-Wiki.ps1. Committing it would create a second copy that silently
+# drifts out of sync with the wiki. The wiki is the source of truth.
+docs/
+
+# Editor / OS noise
+.vs/
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
