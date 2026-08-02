@@ -578,10 +578,30 @@
     },
     {
       "type": "Resource",
+      "source_relative_path": "images/glyph.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/glyph.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
       "source_relative_path": "images/logo.png",
       "output": {
         "resource": {
           "relative_path": "images/logo.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/mark.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/mark.png"
         }
       },
       "version": ""
