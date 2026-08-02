@@ -578,16 +578,6 @@
     },
     {
       "type": "Resource",
-      "source_relative_path": "images/glyph.png",
-      "output": {
-        "resource": {
-          "relative_path": "images/glyph.png"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Resource",
       "source_relative_path": "images/hero.jpg",
       "output": {
         "resource": {
