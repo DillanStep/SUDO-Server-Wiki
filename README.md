@@ -13,7 +13,7 @@ wiki (edit here)  ->  Import-Wiki.ps1  ->  docs/*.md  ->  docfx  ->  _site  ->  
 ```
 
 Editing any page at
-[SUDO-Server-Wiki/wiki](https://github.com/DillanStep/SUDO-Server-Wiki/wiki)
+[SUDO-Server-Wiki/wiki](https://github.com/SudoArkMan/SUDO-Server-Wiki/wiki)
 fires a `gollum` event, which triggers the workflow, which rebuilds and
 redeploys. No manual step.
 
@@ -66,7 +66,7 @@ docfx docfx.json
 
 ## Publishing
 
-Live at <https://dillanstep.github.io/SUDO-Server-Wiki/>.
+Live at <https://sudoarkman.github.io/SUDO-Server-Wiki/>.
 
 **Current setup: branch deploy.** Pages serves the pre-built HTML from the
 `gh-pages` branch. Actions is not being used, because the GitHub account is

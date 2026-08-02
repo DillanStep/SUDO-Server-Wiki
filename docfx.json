@@ -29,12 +29,12 @@
       "_appTitle": "SUDO DayZ Server Wiki",
       "_appLogoPath": "images/mark.png",
       "_appFaviconPath": "images/favicon.png",
-      "_appFooter": "SUDO DayZ Servers &middot; Generated from the <a href=\"https://github.com/DillanStep/SUDO-Server-Wiki/wiki\">server wiki</a>",
+      "_appFooter": "SUDO DayZ Servers &middot; Generated from the <a href=\"https://github.com/SudoArkMan/SUDO-Server-Wiki/wiki\">server wiki</a>",
       "_enableSearch": true,
       "_enableNewTab": true,
       "_disableContribution": false,
       "_gitContribute": {
-        "repo": "https://github.com/DillanStep/SUDO-Server-Wiki",
+        "repo": "https://github.com/SudoArkMan/SUDO-Server-Wiki",
         "branch": "main"
       },
       "pdf": false

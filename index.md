@@ -109,12 +109,12 @@ description: Server details, rules, mod lists and full trader pricing for the SU
       <li><a href="articles/changelog.md">Changelog</a></li>
       <li><a href="docs/additional-mods.md">Additional mods</a></li>
       <li><a href="docs/mission-systems-loot.md">Mission systems loot</a></li>
-      <li><a href="https://github.com/DillanStep/SUDO-Server-Wiki/wiki">Wiki on GitHub</a></li>
+      <li><a href="https://github.com/SudoArkMan/SUDO-Server-Wiki/wiki">Wiki on GitHub</a></li>
     </ul>
   </div>
 </div>
 
 > [!NOTE]
 > This site is generated automatically from the
-> [SUDO Server Wiki](https://github.com/DillanStep/SUDO-Server-Wiki/wiki).
+> [SUDO Server Wiki](https://github.com/SudoArkMan/SUDO-Server-Wiki/wiki).
 > Edit a page there and the site rebuilds itself within a couple of minutes.

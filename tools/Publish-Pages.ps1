@@ -16,7 +16,8 @@
     changing - the two paths build the site identically.
 
 .PARAMETER Remote
-    Repository to publish to.
+    Repository to publish to. Derived from this repo's origin remote when
+    omitted, so renaming the GitHub account or repo needs no edit here.
 
 .PARAMETER Branch
     Branch Pages serves from.
@@ -30,7 +31,7 @@
 #>
 [CmdletBinding(SupportsShouldProcess)]
 param(
-    [string] $Remote = 'https://github.com/DillanStep/SUDO-Server-Wiki.git',
+    [string] $Remote,
     [string] $Branch = 'gh-pages',
     [switch] $SkipImport
 )
@@ -41,6 +42,20 @@ Set-StrictMode -Version Latest
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $siteDir  = Join-Path $repoRoot '_site'
 $stage    = Join-Path ([System.IO.Path]::GetTempPath()) "sudo-pages-publish"
+
+if (-not $Remote) {
+    $Remote = git -C $repoRoot remote get-url origin 2>$null
+    if ($LASTEXITCODE -ne 0 -or -not $Remote) {
+        throw "No origin remote found. Pass -Remote explicitly."
+    }
+    $Remote = $Remote.Trim()
+}
+
+# Project Pages URL is https://<owner>.github.io/<repo>/, owner lowercased.
+$siteUrl = 'the Pages URL for this repo'
+if ($Remote -match 'github\.com[:/]([^/]+)/([^/]+?)(\.git)?$') {
+    $siteUrl = "https://$($Matches[1].ToLowerInvariant()).github.io/$($Matches[2])/"
+}
 
 function Step($msg) { Write-Host "`n==> $msg" -ForegroundColor Cyan }
 
@@ -148,4 +163,4 @@ git -C $stage push -q origin $Branch
 if ($LASTEXITCODE -ne 0) { throw "git push failed with exit code $LASTEXITCODE" }
 
 Write-Host "`nPublished. GitHub Pages usually takes under a minute to serve it." -ForegroundColor Green
-Write-Host "https://dillanstep.github.io/SUDO-Server-Wiki/`n"
+Write-Host "$siteUrl`n"

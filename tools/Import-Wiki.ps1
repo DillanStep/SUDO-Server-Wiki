@@ -21,7 +21,8 @@
     GitHub Actions runner), so local preview and CI use the identical code path.
 
 .PARAMETER WikiUrl
-    Git URL of the wiki repo. Defaults to the SUDO server wiki.
+    Git URL of the wiki repo. Derived from this repo's origin remote when
+    omitted, so renaming the GitHub account or repo needs no edit here.
 
 .PARAMETER OutputPath
     Where the converted Markdown lands. Defaults to ../docs relative to this script.
@@ -37,7 +38,7 @@
 #>
 [CmdletBinding()]
 param(
-    [string] $WikiUrl    = 'https://github.com/DillanStep/SUDO-Server-Wiki.wiki.git',
+    [string] $WikiUrl,
     [string] $OutputPath,
     [string] $WorkPath,
     [switch] $KeepClone
@@ -49,6 +50,19 @@ Set-StrictMode -Version Latest
 $repoRoot = Split-Path -Parent $PSScriptRoot
 if (-not $OutputPath) { $OutputPath = Join-Path $repoRoot 'docs' }
 if (-not $WorkPath)   { $WorkPath   = Join-Path ([System.IO.Path]::GetTempPath()) 'sudo-wiki-import' }
+
+# A GitHub wiki lives at <repo>.wiki.git. Deriving it from origin means a
+# username or repo rename needs no change here - and no stale URL to forget.
+if (-not $WikiUrl) {
+    $origin = git -C $repoRoot remote get-url origin 2>$null
+    if ($LASTEXITCODE -ne 0 -or -not $origin) {
+        throw "No origin remote found. Pass -WikiUrl explicitly."
+    }
+    $WikiUrl = ($origin.Trim() -replace '\.git$', '') + '.wiki.git'
+}
+
+# Web URL of the wiki, for links written into generated pages.
+$WikiWebUrl = ($WikiUrl -replace '\.wiki\.git$', '') + '/wiki'
 
 # ---------------------------------------------------------------------------
 # Conversion rules. Edit these as the wiki grows.
@@ -301,7 +315,7 @@ description: $(ConvertTo-YamlString ("SUDO DayZ server documentation - $title"))
 > [!NOTE]
 > This page is linked from the wiki navigation but has not been written yet.
 > Create a page named ``$title`` in the
-> [server wiki](https://github.com/DillanStep/SUDO-Server-Wiki/wiki) and it will
+> [server wiki]($WikiWebUrl) and it will
 > replace this placeholder on the next build.
 "@ | Set-Content -Path $outFile -Encoding UTF8
     $pageMeta[$slug].Title = $title
