@@ -6,16 +6,14 @@
     Regenerates every brand asset from code so the lockup can be tweaked and
     re-rendered rather than hand-edited in an image editor.
 
-    Concept: "sudo" is a shell command, so the mark is a terminal prompt -
-    a chevron and a cursor - stamped into a chamfered metal plate. The plate
-    carries its own dark background, which means the logo sits on either the
+    Pure wordmark stamped into a chamfered steel plate - no pictorial symbol.
+    The plate carries its own dark background, so the logo sits on either the
     light or the dark site theme without needing a second colourway or a CSS
     invert filter.
 
     Outputs into images/:
-      mark.png     512px square plate. Navbar and favicon source.
-      glyph.png    Prompt glyph alone on transparency, for the hero watermark.
-      logo.png     Full horizontal lockup. README, social, general use.
+      mark.png     512px square plate, SUDO only. Navbar and favicon source.
+      logo.png     Full lockup with the DAYZ SERVERS line. README, social.
       favicon.png  256px square, derived from the mark.
 
     Typeface is Bahnschrift Condensed (DIN-derived, ships with Windows 10+).
@@ -39,12 +37,11 @@ New-Item -ItemType Directory -Path $OutputPath -Force | Out-Null
 
 # --- palette (matches templates/sudo/public/main.css) -----------------------
 $Pal = @{
-    Plate  = [System.Drawing.Color]::FromArgb(255, 20, 17, 17)
-    Edge   = [System.Drawing.Color]::FromArgb(255, 62, 44, 44)
+    Plate  = [System.Drawing.Color]::FromArgb(255,  20,  17,  17)
+    Edge   = [System.Drawing.Color]::FromArgb(255,  62,  44,  44)
     Accent = [System.Drawing.Color]::FromArgb(255, 224,  53,  60)
     Ink    = [System.Drawing.Color]::FromArgb(255, 241, 238, 236)
-    Dim    = [System.Drawing.Color]::FromArgb(255, 139, 130, 128)
-    Rust   = [System.Drawing.Color]::FromArgb(255, 176,  68,  42)
+    Dim    = [System.Drawing.Color]::FromArgb(255, 150, 138, 136)
 }
 
 function New-Canvas([int]$w, [int]$h) {
@@ -77,34 +74,11 @@ function New-ChamferPath([double]$x, [double]$y, [double]$w, [double]$h, [double
     return $p
 }
 
-function Draw-Prompt($g, [double]$cx, [double]$cy, [double]$size, $chevronColor, $cursorColor) {
-    # A ">" chevron followed by an underscore cursor: a shell prompt.
-    $stroke = $size * 0.17
-    $pen = New-Object System.Drawing.Pen $chevronColor, $stroke
-    $pen.StartCap = [System.Drawing.Drawing2D.LineCap]::Round
-    $pen.EndCap   = [System.Drawing.Drawing2D.LineCap]::Round
-    $pen.LineJoin = [System.Drawing.Drawing2D.LineJoin]::Miter
-
-    $armW = $size * 0.30
-    $armH = $size * 0.34
-    $chevX = $cx - $size * 0.30
-
-    [System.Drawing.PointF[]] $chev = @(
-        (New-Object System.Drawing.PointF ([float]($chevX - $armW/2)), ([float]($cy - $armH))),
-        (New-Object System.Drawing.PointF ([float]($chevX + $armW/2)), ([float]$cy)),
-        (New-Object System.Drawing.PointF ([float]($chevX - $armW/2)), ([float]($cy + $armH)))
-    )
-    $g.DrawLines($pen, $chev)
-    $pen.Dispose()
-
-    # Cursor bar, sitting on the prompt baseline.
-    $barW = $size * 0.46
-    $barH = $stroke
-    $barX = $cx + $size * 0.03
-    $barY = $cy + $armH - $barH/2
-    $brush = New-Object System.Drawing.SolidBrush $cursorColor
-    $g.FillRectangle($brush, [float]$barX, [float]$barY, [float]$barW, [float]$barH)
-    $brush.Dispose()
+function Get-Font([string]$family, [single]$size, $style) {
+    foreach ($name in @($family, 'Bahnschrift Condensed', 'Bahnschrift', 'Arial Narrow', 'Segoe UI')) {
+        try { return New-Object System.Drawing.Font $name, $size, $style, ([System.Drawing.GraphicsUnit]::Pixel) } catch { }
+    }
+    throw "No usable font found."
 }
 
 function Measure-Tracked($g, [string]$text, $font, [double]$tracking) {
@@ -124,15 +98,26 @@ function Draw-Tracked($g, [string]$text, $font, $brush, [double]$x, [double]$y, 
     }
 }
 
-function Get-Font([string]$family, [single]$size, $style) {
-    foreach ($name in @($family, 'Bahnschrift Condensed', 'Bahnschrift', 'Arial Narrow', 'Segoe UI')) {
-        try { return New-Object System.Drawing.Font $name, $size, $style, ([System.Drawing.GraphicsUnit]::Pixel) } catch { }
-    }
-    throw "No usable font found."
+function Get-FittedFont($g, [string]$text, [double]$targetWidth, [double]$tracking, $style) {
+    # Measure once at a reference size, then scale linearly. Glyph advances are
+    # proportional to em size, so one measurement is enough.
+    $probe = Get-Font 'Bahnschrift Condensed' 100 $style
+    $w = Measure-Tracked $g $text $probe ($tracking * 100 / 188)
+    $probe.Dispose()
+    return Get-Font 'Bahnschrift Condensed' ([single](100 * $targetWidth / $w)) $style
+}
+
+function Draw-Plate($g, [double]$w, [double]$h, [double]$pad, [double]$cut, [double]$edgeW) {
+    $plate = New-ChamferPath $pad $pad ($w - $pad*2) ($h - $pad*2) $cut
+    $g.FillPath((New-Object System.Drawing.SolidBrush $Pal.Plate), $plate)
+    $pen = New-Object System.Drawing.Pen $Pal.Edge, $edgeW
+    $g.DrawPath($pen, $plate)
+    $pen.Dispose()
+    return $plate
 }
 
 # ===========================================================================
-# 1. Square mark
+# 1. Square mark - wordmark only, has to survive 16px in a browser tab
 # ===========================================================================
 
 $S = 512
@@ -140,23 +125,31 @@ $c = New-Canvas $S $S
 $g = $c.Graphics
 
 $inset = $S * 0.045
-$plate = New-ChamferPath $inset $inset ($S - $inset*2) ($S - $inset*2) ($S * 0.155)
-$g.FillPath((New-Object System.Drawing.SolidBrush $Pal.Plate), $plate)
-
-$edgePen = New-Object System.Drawing.Pen $Pal.Edge, ($S * 0.022)
-$g.DrawPath($edgePen, $plate)
+Draw-Plate $g $S $S $inset ($S * 0.155) ($S * 0.022) | Out-Null
 
 # Accent keyline just inside the edge - the "stamped" detail.
-$inner = New-ChamferPath ($inset + $S*0.055) ($inset + $S*0.055) `
-                         ($S - ($inset + $S*0.055)*2) ($S - ($inset + $S*0.055)*2) ($S * 0.115)
-$innerPen = New-Object System.Drawing.Pen $Pal.Accent, ($S * 0.009)
-$innerPen.Color = [System.Drawing.Color]::FromArgb(90, $Pal.Accent)
+$innerPad = $inset + $S * 0.055
+$inner = New-ChamferPath $innerPad $innerPad ($S - $innerPad*2) ($S - $innerPad*2) ($S * 0.115)
+$innerPen = New-Object System.Drawing.Pen ([System.Drawing.Color]::FromArgb(90, $Pal.Accent)), ($S * 0.009)
 $g.DrawPath($innerPen, $inner)
+$innerPen.Dispose()
 
-# Nudged left of centre because the prompt group is visually weighted right by
-# the cursor bar. No wear marks or extra detail here - the mark has to survive
-# being rendered at 16px in a browser tab.
-Draw-Prompt $g ($S * 0.48) ($S * 0.44) ($S * 0.48) $Pal.Accent $Pal.Ink
+# SUDO set as wide as the plate allows. Four heavy condensed letters stay
+# legible far smaller than any pictorial symbol would.
+$trackMark = $S * 0.030
+$fontMark = Get-FittedFont $g 'SUDO' ($S * 0.60) $trackMark ([System.Drawing.FontStyle]::Bold)
+$wMark = Measure-Tracked $g 'SUDO' $fontMark $trackMark
+$hMark = $g.MeasureString('SUDO', $fontMark, [System.Drawing.PointF]::Empty,
+                          [System.Drawing.StringFormat]::GenericTypographic).Height
+
+$markX = ($S - $wMark) / 2
+$markY = ($S - $hMark) / 2 - $S * 0.045
+Draw-Tracked $g 'SUDO' $fontMark (New-Object System.Drawing.SolidBrush $Pal.Ink) $markX $markY $trackMark
+
+# Accent rule beneath, same width as the wordmark.
+$g.FillRectangle((New-Object System.Drawing.SolidBrush $Pal.Accent),
+                 [float]$markX, [float]($markY + $hMark + $S * 0.028),
+                 [float]$wMark, [float]($S * 0.038))
 
 $g.Dispose()
 $c.Bitmap.Save((Join-Path $OutputPath 'mark.png'), [System.Drawing.Imaging.ImageFormat]::Png)
@@ -175,66 +168,47 @@ Write-Host "favicon.png  256 x 256"
 $c.Bitmap.Dispose()
 
 # ===========================================================================
-# 2. Glyph only, on transparency - hero watermark
-# ===========================================================================
-
-$G = 512
-$c = New-Canvas $G $G
-Draw-Prompt $c.Graphics ($G * 0.5) ($G * 0.5) ($G * 0.78) $Pal.Ink $Pal.Ink
-$c.Graphics.Dispose()
-$c.Bitmap.Save((Join-Path $OutputPath 'glyph.png'), [System.Drawing.Imaging.ImageFormat]::Png)
-$c.Bitmap.Dispose()
-Write-Host "glyph.png    $G x $G"
-
-# ===========================================================================
-# 3. Horizontal lockup
+# 2. Full lockup
 # ===========================================================================
 
 $H = 420
-$textX = 424
-
-# Measure first, then size the plate to its contents. Hardcoding the width left
-# a slab of dead space to the right of the wordmark.
-$fontMain = Get-Font 'Bahnschrift Condensed' 188 ([System.Drawing.FontStyle]::Bold)
-$fontSub  = Get-Font 'Bahnschrift Condensed'  74 ([System.Drawing.FontStyle]::Regular)
+$padX = 96
 
 $scratch = New-Canvas 8 8
-$wMain = Measure-Tracked $scratch.Graphics 'SUDO' $fontMain 14
-$wSub  = Measure-Tracked $scratch.Graphics 'DAYZ SERVERS' $fontSub 17
+$sg = $scratch.Graphics
+
+$trackMain = 16
+$trackSub  = 20
+$fontMain = Get-Font 'Bahnschrift Condensed' 200 ([System.Drawing.FontStyle]::Bold)
+$fontSub  = Get-Font 'Bahnschrift Condensed'  76 ([System.Drawing.FontStyle]::Regular)
+
+$wMain = Measure-Tracked $sg 'SUDO' $fontMain $trackMain
+$wSub  = Measure-Tracked $sg 'DAYZ SERVERS' $fontSub $trackSub
 $scratch.Graphics.Dispose(); $scratch.Bitmap.Dispose()
 
-$W = [int]($textX + [Math]::Max($wMain, $wSub) + 92)
+# Plate sized to its contents rather than a fixed width, which previously left
+# a slab of dead space beside the wordmark.
+$content = [Math]::Max($wMain, $wSub)
+$W = [int]($content + $padX * 2)
 
 $c = New-Canvas $W $H
 $g = $c.Graphics
+Draw-Plate $g $W $H 18 54 12 | Out-Null
 
-$pad = 18
-$plate = New-ChamferPath $pad $pad ($W - $pad*2) ($H - $pad*2) 54
-$g.FillPath((New-Object System.Drawing.SolidBrush $Pal.Plate), $plate)
-$edgePen = New-Object System.Drawing.Pen $Pal.Edge, 12
-$g.DrawPath($edgePen, $plate)
-
-# Prompt mark on the left, with a divider rule separating it from the wordmark.
-Draw-Prompt $g 210 ($H * 0.47) 210 $Pal.Accent $Pal.Ink
-
-$rulePen = New-Object System.Drawing.Pen ([System.Drawing.Color]::FromArgb(110, $Pal.Edge)), 4
-$g.DrawLine($rulePen, 350, 96, 350, ($H - 96))
-
-$brushInk   = New-Object System.Drawing.SolidBrush $Pal.Ink
-$brushDim   = New-Object System.Drawing.SolidBrush $Pal.Dim
+$brushInk    = New-Object System.Drawing.SolidBrush $Pal.Ink
+$brushDim    = New-Object System.Drawing.SolidBrush $Pal.Dim
 $brushAccent = New-Object System.Drawing.SolidBrush $Pal.Accent
 
-Draw-Tracked $g 'SUDO' $fontMain $brushInk $textX 88 14
+Draw-Tracked $g 'SUDO' $fontMain $brushInk (($W - $wMain) / 2) 84 $trackMain
 
-# Accent rule under the wordmark, matching the width of the tracked subtitle.
-$subWidth = $wSub
-$g.FillRectangle($brushAccent, [float]$textX, [float]292, [float]$subWidth, [float]6)
+# Accent rule spanning the wider of the two lines, tying them together.
+$g.FillRectangle($brushAccent, [float](($W - $content) / 2), [float]292, [float]$content, [float]7)
 
-Draw-Tracked $g 'DAYZ SERVERS' $fontSub $brushDim $textX 308 17
+Draw-Tracked $g 'DAYZ SERVERS' $fontSub $brushDim (($W - $wSub) / 2) 312 $trackSub
 
 $g.Dispose()
 $c.Bitmap.Save((Join-Path $OutputPath 'logo.png'), [System.Drawing.Imaging.ImageFormat]::Png)
 $c.Bitmap.Dispose()
 Write-Host "logo.png     $W x $H"
 
-Write-Host "`nWrote 4 assets to $OutputPath" -ForegroundColor Green
+Write-Host "`nWrote 3 assets to $OutputPath" -ForegroundColor Green
