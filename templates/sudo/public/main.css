@@ -142,14 +142,13 @@ header.bg-body {
   color: var(--bs-emphasis-color);
 }
 
-/* The logo is black line-art on transparency, so it disappears on the dark
-   navbar. Invert it there rather than shipping a second file. */
+/* The mark is a self-contained plate with its own dark background, so it needs
+   no per-theme treatment - it sits on light and dark identically. */
 #logo {
-  height: 26px;
+  height: 30px;
   width: auto;
   margin: 0;
 }
-[data-bs-theme="dark"] #logo { filter: invert(1) brightness(1.08); }
 
 #navbar .nav-link {
   font-family: var(--sudo-display);
@@ -476,21 +475,22 @@ article details > summary h3 {
     var(--sudo-panel);
   overflow: hidden;
 }
-/* Oversized logo bled into the corner as a watermark. */
+/* Oversized prompt glyph bled into the corner as a watermark. */
 .hero::after {
   content: "";
   position: absolute;
-  right: -3%;
-  bottom: -28%;
-  width: 46%;
-  min-width: 300px;
-  aspect-ratio: 1705 / 774;
+  right: -2%;
+  bottom: -22%;
+  width: 30%;
+  min-width: 220px;
+  aspect-ratio: 1 / 1;
   /* This file is served from /public/main.css, so images/ is one level up. */
-  background: url("../images/logo.png") right bottom / contain no-repeat;
-  opacity: 0.07;
+  background: url("../images/glyph.png") right bottom / contain no-repeat;
+  opacity: 0.08;
   pointer-events: none;
 }
-[data-bs-theme="dark"] .hero::after { filter: invert(1); opacity: 0.09; }
+/* The glyph is near-white, which vanishes on the light theme's paper. */
+[data-bs-theme="light"] .hero::after { filter: invert(1); opacity: 0.07; }
 
 .hero .kicker {
   font-family: var(--sudo-display);

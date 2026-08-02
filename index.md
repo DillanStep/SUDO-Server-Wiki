@@ -1,5 +1,5 @@
 ---
-title: SUDO DayZ Server Wiki
+title: SUDO DayZ Servers
 description: Server details, rules, mod lists and full trader pricing for the SUDO DayZ servers.
 ---
 
