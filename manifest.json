@@ -588,6 +588,16 @@
     },
     {
       "type": "Resource",
+      "source_relative_path": "images/hero.jpg",
+      "output": {
+        "resource": {
+          "relative_path": "images/hero.jpg"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
       "source_relative_path": "images/logo.png",
       "output": {
         "resource": {
