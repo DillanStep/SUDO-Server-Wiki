@@ -1,0 +1,618 @@
+{
+  "source_base_path": "C:/Users/dilla/Desktop/Work Coding Stuff/dayz-server-docs",
+  "xrefmap": "xrefmap.yml",
+  "files": [
+    {
+      "type": "Resource",
+      "output": {
+        "resource": {
+          "relative_path": "index.json"
+        }
+      }
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/changelog.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/changelog.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "articles/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "articles/toc.html"
+        },
+        ".json": {
+          "relative_path": "articles/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/3dprinter-info.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/3dprinter-info.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/additional-mods.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/additional-mods.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/aircraft-prices.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/aircraft-prices.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/airdrops.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/airdrops.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/attachments-prices.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/attachments-prices.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/base-building-guide.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/base-building-guide.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/bbp-cement-mixers.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/bbp-cement-mixers.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/bitcoin-info.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/bitcoin-info.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/boats-prices.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/boats-prices.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/buildingsupplies-prices.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/buildingsupplies-prices.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/clothing-accessories-prices.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/clothing-accessories-prices.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/clothing-prices.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/clothing-prices.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/components-prices.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/components-prices.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/consumables-prices.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/consumables-prices.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/core-mods.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/core-mods.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/cz-stims.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/cz-stims.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/djmixtapes-prices.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/djmixtapes-prices.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/drug-production-info.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/drug-production-info.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/drugrunningwiki.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/drugrunningwiki.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/event-prices.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/event-prices.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/exchange-prices.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/exchange-prices.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/fishing-prices.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/fishing-prices.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/general-settings.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/general-settings.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/gyrocopters-prices.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/gyrocopters-prices.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/hm-bunker.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/hm-bunker.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/home.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/home.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/hunter-prices.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/hunter-prices.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/hunting-prices.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/hunting-prices.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/key-card-info.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/key-card-info.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/loot-containers.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/loot-containers.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/map-specific-mods.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/map-specific-mods.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/market-pricing.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/market-pricing.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/medicals-prices.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/medicals-prices.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/mission-systems-loot.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/mission-systems-loot.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/mod-pack-details.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/mod-pack-details.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/party-group-system.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/party-group-system.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/personal-storage.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/personal-storage.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/planes-prices.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/planes-prices.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/raiding-guide.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/raiding-guide.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/server-details.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/server-details.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/server-packs.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/server-packs.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/server-rules.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/server-rules.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/server-settings.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/server-settings.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/special-prices.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/special-prices.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/spraycans-prices.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/spraycans-prices.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/territory-settings.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/territory-settings.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "docs/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/toc.html"
+        },
+        ".json": {
+          "relative_path": "docs/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/travelling-trader-info.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/travelling-trader-info.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/travellingtrader-prices.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/travellingtrader-prices.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/vehicle-parts-prices.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/vehicle-parts-prices.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/vehicle-settings.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/vehicle-settings.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/vehicles-prices.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/vehicles-prices.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/weapons-prices.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/weapons-prices.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/favicon.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/favicon.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/logo.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/logo.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "index.md",
+      "output": {
+        ".html": {
+          "relative_path": "index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "toc.html"
+        },
+        ".json": {
+          "relative_path": "toc.json"
+        }
+      },
+      "version": ""
+    }
+  ],
+  "groups": [
+    {
+      "xrefmap": "xrefmap.yml"
+    }
+  ]
+}

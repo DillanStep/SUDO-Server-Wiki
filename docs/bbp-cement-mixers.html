@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>BaseBuildingPlus (BBP) Configuration Guide | SUDO DayZ Server Wiki </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="BaseBuildingPlus (BBP) Configuration Guide | SUDO DayZ Server Wiki ">
+      
+      <meta name="description" content="SUDO DayZ server documentation - BaseBuildingPlus (BBP) Configuration Guide">
+      <link rel="icon" href="../images/favicon.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.png" alt="SUDO Servers">
+            SUDO Servers
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="basebuildingplus-bbp-configuration-guide">BaseBuildingPlus (BBP) Configuration Guide</h1>
+
+<p>BaseBuildingPlus is a comprehensive building mod that enhances the base building experience across all SUDO servers. This guide covers the configuration settings and cement mixer locations for each server.</p>
+<h2 id="general-settings">General Settings</h2>
+<p>All servers share the following configuration:</p>
+<h3 id="building-features">Building Features</h3>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Base Build Anywhere</strong></td>
+<td>✅ Enabled</td>
+<td>Build bases anywhere on the map</td>
+</tr>
+<tr>
+<td><strong>Flag Build Anywhere</strong></td>
+<td>❌ Disabled</td>
+<td>Flags require specific placement</td>
+</tr>
+<tr>
+<td><strong>Tent Build Anywhere</strong></td>
+<td>✅ Enabled</td>
+<td>Tents require specific placement</td>
+</tr>
+<tr>
+<td><strong>Vanilla Build Anywhere</strong></td>
+<td>❌ Disabled</td>
+<td>Vanilla structures follow standard rules</td>
+</tr>
+<tr>
+<td><strong>Advanced Rotation</strong></td>
+<td>✅ Enabled</td>
+<td>Enhanced rotation controls for building</td>
+</tr>
+<tr>
+<td><strong>Floating Placement</strong></td>
+<td>✅ Enabled</td>
+<td>Allow floating structures</td>
+</tr>
+<tr>
+<td><strong>Raise/Lower Hologram</strong></td>
+<td>✅ Enabled</td>
+<td>Adjust hologram height during placement</td>
+</tr>
+<tr>
+<td><strong>Hologram Collision</strong></td>
+<td>❌ Disabled</td>
+<td>Holograms ignore collision</td>
+</tr>
+<tr>
+<td><strong>Inventory Toggle</strong></td>
+<td>✅ Enabled</td>
+<td>Toggle inventory during building</td>
+</tr>
+<tr>
+<td><strong>Infinite Lifetime</strong></td>
+<td>✅ Enabled</td>
+<td>Structures don't decay</td>
+</tr>
+</tbody>
+</table>
+<h3 id="crafting-options">Crafting Options</h3>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Craft Vanilla Fence</strong></td>
+<td>✅ Enabled</td>
+<td>Can craft vanilla fences</td>
+</tr>
+<tr>
+<td><strong>Craft Vanilla Watchtower</strong></td>
+<td>✅ Enabled</td>
+<td>Can craft vanilla watchtowers</td>
+</tr>
+<tr>
+<td><strong>Workbench Requires Permit</strong></td>
+<td>❌ Disabled</td>
+<td>No permit needed for workbench</td>
+</tr>
+</tbody>
+</table>
+<h3 id="customization">Customization</h3>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Attach Flashlights</strong></td>
+<td>❌ Disabled</td>
+<td>Cannot attach flashlights to structures</td>
+</tr>
+<tr>
+<td><strong>Attach Xmas Lights</strong></td>
+<td>❌ Disabled</td>
+<td>Cannot attach Christmas lights</td>
+</tr>
+<tr>
+<td><strong>Attach Camonets</strong></td>
+<td>✅ Enabled</td>
+<td>Can attach camouflage nets</td>
+</tr>
+<tr>
+<td><strong>Attach Wallpaper</strong></td>
+<td>✅ Enabled</td>
+<td>Can attach wallpaper</td>
+</tr>
+<tr>
+<td><strong>Attach Carpet</strong></td>
+<td>✅ Enabled</td>
+<td>Can attach carpets</td>
+</tr>
+<tr>
+<td><strong>Attach Plaster</strong></td>
+<td>✅ Enabled</td>
+<td>Can attach plaster</td>
+</tr>
+</tbody>
+</table>
+<h3 id="destruction--raiding">Destruction &amp; Raiding</h3>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Raid Only Doors</strong></td>
+<td>✅ Enabled</td>
+<td>Only doors can be raided</td>
+</tr>
+<tr>
+<td><strong>Disable Destroy</strong></td>
+<td>❌ Disabled</td>
+<td>Structures can be destroyed</td>
+</tr>
+<tr>
+<td><strong>Disable Dismantle</strong></td>
+<td>❌ Disabled</td>
+<td>Structures can be dismantled</td>
+</tr>
+<tr>
+<td><strong>Barbed Wire Remove Outside</strong></td>
+<td>✅ Enabled</td>
+<td>Barbed wire can be removed from outside</td>
+</tr>
+</tbody>
+</table>
+<h3 id="builddismantle-times">Build/Dismantle Times</h3>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Time (seconds)</th>
+<th>Tool Damage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Build</strong></td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>Dismantle</strong></td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>Tier 1 Raid</strong></td>
+<td>300 (5 min)</td>
+<td>50</td>
+</tr>
+<tr>
+<td><strong>Tier 2 Raid</strong></td>
+<td>600 (10 min)</td>
+<td>100</td>
+</tr>
+<tr>
+<td><strong>Tier 3 Raid</strong></td>
+<td>1200 (20 min)</td>
+<td>1000</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tools">Tools</h3>
+<ul>
+<li><strong>Build Tools:</strong> Hammer, Hatchet</li>
+<li><strong>Dismantle Tools:</strong> Hatchet, Crowbar</li>
+<li><strong>Raid Tools:</strong> None configured (all tiers) - We use explosive on doors to raid. Only doors take damage.</li>
+</ul>
+<hr>
+<h2 id="cement-mixer-information">Cement Mixer Information</h2>
+<h3 id="about-cement-mixers">About Cement Mixers</h3>
+<ul>
+<li><strong>Required Items:</strong> Battery and wire to power the mixer</li>
+<li><strong>Processing Time:</strong> 252 seconds (~4.2 minutes)</li>
+<li><strong>Purpose:</strong> Convert raw materials into concrete for advanced building</li>
+</ul>
+<hr>
+<h2 id="server-specific-cement-mixer-locations">Server-Specific Cement Mixer Locations</h2>
+<h3 id="server-1---chernarus-14-locations">Server 1 - Chernarus (14 Locations)</h3>
+<details>
+<summary>Click to reveal cement mixer coordinates</summary>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>X Coordinate</th>
+<th>Y Coordinate</th>
+<th>Z Coordinate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1852.06</td>
+<td>6.00</td>
+<td>2145.50</td>
+</tr>
+<tr>
+<td>2</td>
+<td>14159.91</td>
+<td>3.29</td>
+<td>13162.05</td>
+</tr>
+<tr>
+<td>3</td>
+<td>10210.83</td>
+<td>6.00</td>
+<td>1802.27</td>
+</tr>
+<tr>
+<td>4</td>
+<td>1856.69</td>
+<td>6.00</td>
+<td>2146.66</td>
+</tr>
+<tr>
+<td>5</td>
+<td>3601.82</td>
+<td>6.00</td>
+<td>2233.74</td>
+</tr>
+<tr>
+<td>6</td>
+<td>13083.33</td>
+<td>6.00</td>
+<td>10084.99</td>
+</tr>
+<tr>
+<td>7</td>
+<td>13528.18</td>
+<td>3.00</td>
+<td>6361.84</td>
+</tr>
+<tr>
+<td>8</td>
+<td>3603.71</td>
+<td>6.00</td>
+<td>2236.83</td>
+</tr>
+<tr>
+<td>9</td>
+<td>7248.12</td>
+<td>7.06</td>
+<td>2692.44</td>
+</tr>
+<tr>
+<td>10</td>
+<td>7249.98</td>
+<td>7.06</td>
+<td>2690.53</td>
+</tr>
+<tr>
+<td>11</td>
+<td>14161.28</td>
+<td>3.29</td>
+<td>13158.13</td>
+</tr>
+<tr>
+<td>12</td>
+<td>13086.52</td>
+<td>6.00</td>
+<td>10082.70</td>
+</tr>
+<tr>
+<td>13</td>
+<td>10209.78</td>
+<td>6.00</td>
+<td>1804.97</td>
+</tr>
+<tr>
+<td>14</td>
+<td>13529.76</td>
+<td>3.00</td>
+<td>6361.16</td>
+</tr>
+</tbody>
+</table>
+</details>
+<hr>
+<h3 id="server-2---sakhal-19-locations">Server 2 - Sakhal (19 Locations)</h3>
+<details>
+<summary>Click to reveal cement mixer coordinates</summary>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>X Coordinate</th>
+<th>Y Coordinate</th>
+<th>Z Coordinate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>6967.34</td>
+<td>2.65</td>
+<td>7566.48</td>
+</tr>
+<tr>
+<td>2</td>
+<td>6965.52</td>
+<td>2.65</td>
+<td>7562.73</td>
+</tr>
+<tr>
+<td>3</td>
+<td>9930.43</td>
+<td>2.34</td>
+<td>13546.17</td>
+</tr>
+<tr>
+<td>4</td>
+<td>9930.30</td>
+<td>2.34</td>
+<td>13542.95</td>
+</tr>
+<tr>
+<td>5</td>
+<td>8337.71</td>
+<td>30.97</td>
+<td>10313.85</td>
+</tr>
+<tr>
+<td>6</td>
+<td>8139.80</td>
+<td>214.86</td>
+<td>12006.36</td>
+</tr>
+<tr>
+<td>7</td>
+<td>8337.90</td>
+<td>30.97</td>
+<td>10316.08</td>
+</tr>
+<tr>
+<td>8</td>
+<td>8144.67</td>
+<td>214.86</td>
+<td>12009.98</td>
+</tr>
+<tr>
+<td>9</td>
+<td>8333.65</td>
+<td>30.97</td>
+<td>10315.59</td>
+</tr>
+<tr>
+<td>10</td>
+<td>9928.49</td>
+<td>2.34</td>
+<td>13546.90</td>
+</tr>
+<tr>
+<td>11</td>
+<td>8141.35</td>
+<td>214.86</td>
+<td>12005.09</td>
+</tr>
+<tr>
+<td>12</td>
+<td>5576.49</td>
+<td>10.35</td>
+<td>10740.83</td>
+</tr>
+<tr>
+<td>13</td>
+<td>5573.41</td>
+<td>10.35</td>
+<td>10740.13</td>
+</tr>
+<tr>
+<td>14</td>
+<td>5578.19</td>
+<td>10.35</td>
+<td>10737.02</td>
+</tr>
+<tr>
+<td>15</td>
+<td>5113.55</td>
+<td>2.67</td>
+<td>8682.59</td>
+</tr>
+<tr>
+<td>16</td>
+<td>5119.23</td>
+<td>2.67</td>
+<td>8684.66</td>
+</tr>
+<tr>
+<td>17</td>
+<td>5114.06</td>
+<td>2.67</td>
+<td>8686.77</td>
+</tr>
+<tr>
+<td>18</td>
+<td>12692.76</td>
+<td>16.74</td>
+<td>7477.43</td>
+</tr>
+<tr>
+<td>19</td>
+<td>12688.64</td>
+<td>16.74</td>
+<td>7478.94</td>
+</tr>
+</tbody>
+</table>
+</details>
+<hr>
+<h3 id="server-3---hashima-13-locations">Server 3 - Hashima (13 Locations)</h3>
+<details>
+<summary>Click to reveal cement mixer coordinates</summary>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>X Coordinate</th>
+<th>Y Coordinate</th>
+<th>Z Coordinate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>2549.69</td>
+<td>52.47</td>
+<td>2466.69</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2591.44</td>
+<td>51.14</td>
+<td>2712.25</td>
+</tr>
+<tr>
+<td>3</td>
+<td>2555.58</td>
+<td>52.85</td>
+<td>2387.02</td>
+</tr>
+<tr>
+<td>4</td>
+<td>2564.39</td>
+<td>51.68</td>
+<td>2648.38</td>
+</tr>
+<tr>
+<td>5</td>
+<td>2489.67</td>
+<td>52.47</td>
+<td>2466.64</td>
+</tr>
+<tr>
+<td>6</td>
+<td>2566.02</td>
+<td>51.68</td>
+<td>2621.58</td>
+</tr>
+<tr>
+<td>7</td>
+<td>2421.21</td>
+<td>52.44</td>
+<td>2436.26</td>
+</tr>
+<tr>
+<td>8</td>
+<td>2479.40</td>
+<td>39.48</td>
+<td>2431.77</td>
+</tr>
+<tr>
+<td>9</td>
+<td>2647.43</td>
+<td>50.96</td>
+<td>2691.98</td>
+</tr>
+<tr>
+<td>10</td>
+<td>2588.96</td>
+<td>34.09</td>
+<td>2553.02</td>
+</tr>
+<tr>
+<td>11</td>
+<td>2644.59</td>
+<td>50.96</td>
+<td>2688.45</td>
+</tr>
+<tr>
+<td>12</td>
+<td>2588.94</td>
+<td>34.09</td>
+<td>2549.99</td>
+</tr>
+<tr>
+<td>13</td>
+<td>2741.20</td>
+<td>34.10</td>
+<td>2676.39</td>
+</tr>
+</tbody>
+</table>
+</details>
+<hr>
+<h3 id="server-4---namalsk-18-locations">Server 4 - Namalsk (18 Locations)</h3>
+<details>
+<summary>Click to reveal cement mixer coordinates</summary>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>X Coordinate</th>
+<th>Y Coordinate</th>
+<th>Z Coordinate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>7274.87</td>
+<td>239.46</td>
+<td>7051.76</td>
+</tr>
+<tr>
+<td>2</td>
+<td>5753.06</td>
+<td>32.46</td>
+<td>9859.08</td>
+</tr>
+<tr>
+<td>3</td>
+<td>7271.32</td>
+<td>239.46</td>
+<td>7053.47</td>
+</tr>
+<tr>
+<td>4</td>
+<td>4850.98</td>
+<td>13.26</td>
+<td>10858.65</td>
+</tr>
+<tr>
+<td>5</td>
+<td>7052.59</td>
+<td>40.65</td>
+<td>5784.42</td>
+</tr>
+<tr>
+<td>6</td>
+<td>4847.67</td>
+<td>13.28</td>
+<td>10852.93</td>
+</tr>
+<tr>
+<td>7</td>
+<td>7053.33</td>
+<td>40.65</td>
+<td>5788.57</td>
+</tr>
+<tr>
+<td>8</td>
+<td>6903.24</td>
+<td>15.44</td>
+<td>11211.36</td>
+</tr>
+<tr>
+<td>9</td>
+<td>4852.50</td>
+<td>45.03</td>
+<td>6196.68</td>
+</tr>
+<tr>
+<td>10</td>
+<td>6899.12</td>
+<td>15.43</td>
+<td>11206.30</td>
+</tr>
+<tr>
+<td>11</td>
+<td>4864.10</td>
+<td>45.03</td>
+<td>6202.91</td>
+</tr>
+<tr>
+<td>12</td>
+<td>3424.92</td>
+<td>215.98</td>
+<td>6710.72</td>
+</tr>
+<tr>
+<td>13</td>
+<td>3424.78</td>
+<td>216.02</td>
+<td>6708.09</td>
+</tr>
+<tr>
+<td>14</td>
+<td>4995.50</td>
+<td>71.86</td>
+<td>7967.53</td>
+</tr>
+<tr>
+<td>15</td>
+<td>4984.52</td>
+<td>71.86</td>
+<td>7967.34</td>
+</tr>
+<tr>
+<td>16</td>
+<td>4686.60</td>
+<td>23.54</td>
+<td>8908.88</td>
+</tr>
+<tr>
+<td>17</td>
+<td>4683.62</td>
+<td>23.54</td>
+<td>8910.18</td>
+</tr>
+<tr>
+<td>18</td>
+<td>5751.32</td>
+<td>32.46</td>
+<td>9867.79</td>
+</tr>
+</tbody>
+</table>
+</details>
+<hr>
+<h3 id="server-5---deerisle-20-locations">Server 5 - Deerisle (20 Locations)</h3>
+<details>
+<summary>Click to reveal cement mixer coordinates</summary>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>X Coordinate</th>
+<th>Y Coordinate</th>
+<th>Z Coordinate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>6793.05</td>
+<td>2.63</td>
+<td>1357.65</td>
+</tr>
+<tr>
+<td>2</td>
+<td>6752.87</td>
+<td>15.09</td>
+<td>6385.88</td>
+</tr>
+<tr>
+<td>3</td>
+<td>6797.63</td>
+<td>2.63</td>
+<td>1354.52</td>
+</tr>
+<tr>
+<td>4</td>
+<td>6101.81</td>
+<td>18.01</td>
+<td>14334.75</td>
+</tr>
+<tr>
+<td>5</td>
+<td>4562.12</td>
+<td>3.80</td>
+<td>2770.22</td>
+</tr>
+<tr>
+<td>6</td>
+<td>6100.91</td>
+<td>18.01</td>
+<td>14326.96</td>
+</tr>
+<tr>
+<td>7</td>
+<td>4565.12</td>
+<td>3.80</td>
+<td>2773.93</td>
+</tr>
+<tr>
+<td>8</td>
+<td>9255.04</td>
+<td>6.62</td>
+<td>9468.08</td>
+</tr>
+<tr>
+<td>9</td>
+<td>4644.67</td>
+<td>18.06</td>
+<td>4442.32</td>
+</tr>
+<tr>
+<td>10</td>
+<td>9261.51</td>
+<td>6.64</td>
+<td>9468.69</td>
+</tr>
+<tr>
+<td>11</td>
+<td>4645.38</td>
+<td>18.19</td>
+<td>4446.28</td>
+</tr>
+<tr>
+<td>12</td>
+<td>907.35</td>
+<td>53.57</td>
+<td>13475.62</td>
+</tr>
+<tr>
+<td>13</td>
+<td>3374.48</td>
+<td>20.76</td>
+<td>6484.63</td>
+</tr>
+<tr>
+<td>14</td>
+<td>912.34</td>
+<td>53.58</td>
+<td>13480.86</td>
+</tr>
+<tr>
+<td>15</td>
+<td>3376.57</td>
+<td>20.76</td>
+<td>6486.03</td>
+</tr>
+<tr>
+<td>16</td>
+<td>10956.57</td>
+<td>46.73</td>
+<td>2299.56</td>
+</tr>
+<tr>
+<td>17</td>
+<td>10960.58</td>
+<td>46.73</td>
+<td>2299.48</td>
+</tr>
+<tr>
+<td>18</td>
+<td>10473.53</td>
+<td>36.98</td>
+<td>8016.70</td>
+</tr>
+<tr>
+<td>19</td>
+<td>10480.70</td>
+<td>36.98</td>
+<td>8014.82</td>
+</tr>
+<tr>
+<td>20</td>
+<td>6753.61</td>
+<td>15.09</td>
+<td>6390.97</td>
+</tr>
+</tbody>
+</table>
+</details>
+<hr>
+<h3 id="server-6---livoniaenoch-20-locations">Server 6 - Livonia/Enoch (20 Locations)</h3>
+<details>
+<summary>Click to reveal cement mixer coordinates</summary>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>X Coordinate</th>
+<th>Y Coordinate</th>
+<th>Z Coordinate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>6967.34</td>
+<td>2.65</td>
+<td>7566.48</td>
+</tr>
+<tr>
+<td>2</td>
+<td>6965.52</td>
+<td>2.65</td>
+<td>7562.73</td>
+</tr>
+<tr>
+<td>3</td>
+<td>6964.31</td>
+<td>2.65</td>
+<td>7552.75</td>
+</tr>
+<tr>
+<td>4</td>
+<td>12911.11</td>
+<td>9.46</td>
+<td>7358.01</td>
+</tr>
+<tr>
+<td>5</td>
+<td>12909.51</td>
+<td>9.46</td>
+<td>7360.45</td>
+</tr>
+<tr>
+<td>6</td>
+<td>9930.43</td>
+<td>2.34</td>
+<td>13546.17</td>
+</tr>
+<tr>
+<td>7</td>
+<td>9930.30</td>
+<td>2.34</td>
+<td>13542.95</td>
+</tr>
+<tr>
+<td>8</td>
+<td>8337.71</td>
+<td>30.97</td>
+<td>10313.85</td>
+</tr>
+<tr>
+<td>9</td>
+<td>8139.80</td>
+<td>214.86</td>
+<td>12006.36</td>
+</tr>
+<tr>
+<td>10</td>
+<td>8337.90</td>
+<td>30.97</td>
+<td>10316.08</td>
+</tr>
+<tr>
+<td>11</td>
+<td>8144.67</td>
+<td>214.86</td>
+<td>12009.98</td>
+</tr>
+<tr>
+<td>12</td>
+<td>8333.65</td>
+<td>30.97</td>
+<td>10315.59</td>
+</tr>
+<tr>
+<td>13</td>
+<td>9928.49</td>
+<td>2.34</td>
+<td>13546.90</td>
+</tr>
+<tr>
+<td>14</td>
+<td>8141.35</td>
+<td>214.86</td>
+<td>12005.09</td>
+</tr>
+<tr>
+<td>15</td>
+<td>5576.49</td>
+<td>10.35</td>
+<td>10740.83</td>
+</tr>
+<tr>
+<td>16</td>
+<td>5573.41</td>
+<td>10.35</td>
+<td>10740.13</td>
+</tr>
+<tr>
+<td>17</td>
+<td>5578.19</td>
+<td>10.35</td>
+<td>10737.02</td>
+</tr>
+<tr>
+<td>18</td>
+<td>5113.55</td>
+<td>2.67</td>
+<td>8682.59</td>
+</tr>
+<tr>
+<td>19</td>
+<td>5119.23</td>
+<td>2.67</td>
+<td>8684.66</td>
+</tr>
+<tr>
+<td>20</td>
+<td>5114.06</td>
+<td>2.67</td>
+<td>8686.77</td>
+</tr>
+</tbody>
+</table>
+</details>
+<hr>
+<h2 id="tips--notes">Tips &amp; Notes</h2>
+<h3 id="finding-cement-mixers">Finding Cement Mixers</h3>
+<ul>
+<li>Use the coordinates with your in-game GPS or map to locate cement mixers</li>
+<li>Cement mixers are static objects placed at strategic locations across each map</li>
+<li>Look for industrial areas, construction sites, and building supply locations</li>
+</ul>
+<h3 id="using-cement-mixers">Using Cement Mixers</h3>
+<ol>
+<li>Gather required materials</li>
+<li>Approach the cement mixer</li>
+<li>Attach the battery and wire to power the mixer</li>
+<li>Interact to start the mixing process</li>
+<li>Wait 252 seconds (~4.2 minutes) for completion</li>
+<li>Collect your concrete materials</li>
+</ol>
+<h3 id="building-strategy">Building Strategy</h3>
+<ul>
+<li><strong>Infinite Lifetime</strong> is enabled - your structures won't decay</li>
+<li>Focus defenses on <strong>doors only</strong> as only doors can be raided</li>
+<li>Use <strong>Advanced Rotation</strong> for precise placement</li>
+<li><strong>Floating Placement</strong> allows creative building designs</li>
+<li>Customize your base with wallpaper, carpets, and plaster</li>
+</ul>
+<h3 id="raiding-information">Raiding Information</h3>
+<ul>
+<li>Tier 1 structures take 5 minutes to raid</li>
+<li>Tier 2 structures take 10 minutes to raid</li>
+<li>Tier 3 structures take 20 minutes to raid</li>
+<li>Only doors can be raided when <strong>Raid Only Doors</strong> is enabled</li>
+</ul>
+<hr>
+<p><em>Last Updated: February 16, 2026</em></p>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          SUDO DayZ Servers &middot; Generated from the <a href="https://github.com/DillanStep/SUDO-Server-Wiki/wiki">server wiki</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

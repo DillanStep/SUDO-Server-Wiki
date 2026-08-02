@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Raiding Guide | SUDO DayZ Server Wiki </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Raiding Guide | SUDO DayZ Server Wiki ">
+      
+      <meta name="description" content="SUDO DayZ server documentation - Raiding Guide">
+      <link rel="icon" href="../images/favicon.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.png" alt="SUDO Servers">
+            SUDO Servers
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="raiding-guide">Raiding Guide</h1>
+
+<p>Everything you need to know about raiding on SUDO servers.</p>
+<h2 id="explosion--projectile-damage">Explosion &amp; Projectile Damage</h2>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Raid Mode</td>
+<td>0</td>
+<td>0 = All raid types, 1 = Explosives only, 2 = Tools only</td>
+</tr>
+<tr>
+<td>Explosion Fuse Time</td>
+<td>30</td>
+<td>seconds before explosive detonates on a base</td>
+</tr>
+<tr>
+<td>Explosion Damage Multiplier</td>
+<td>50</td>
+<td>damage multiplier for explosives vs base walls</td>
+</tr>
+<tr>
+<td>Projectile Damage Multiplier</td>
+<td>1</td>
+<td>damage multiplier for bullets vs base walls</td>
+</tr>
+</tbody>
+</table>
+<h2 id="safe-raiding">Safe Raiding</h2>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Can Raid Safes</td>
+<td>Yes</td>
+<td>whether safes can be raided</td>
+</tr>
+<tr>
+<td>Safe Raid Uses Schedule</td>
+<td>Yes</td>
+<td>whether safe raiding follows the raid schedule</td>
+</tr>
+<tr>
+<td>Safe Explosion Damage</td>
+<td>17</td>
+<td>explosion damage multiplier vs safes</td>
+</tr>
+<tr>
+<td>Safe Projectile Damage</td>
+<td>1</td>
+<td>projectile damage multiplier vs safes</td>
+</tr>
+<tr>
+<td>Safe Raid Tools</td>
+<td>ExpansionPropaneTorch</td>
+<td>tools that can raid safes</td>
+</tr>
+<tr>
+<td>Safe Raid Tool Time</td>
+<td>600</td>
+<td>seconds to raid a safe with tools</td>
+</tr>
+<tr>
+<td>Safe Raid Tool Cycles</td>
+<td>5</td>
+<td>number of tool uses to raid a safe</td>
+</tr>
+<tr>
+<td>Safe Raid Tool Damage</td>
+<td>100</td>
+<td>% damage per tool cycle on safes</td>
+</tr>
+</tbody>
+</table>
+<h2 id="barbed-wire">Barbed Wire</h2>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Can Raid Barbed Wire</td>
+<td>Yes</td>
+<td>whether barbed wire can be removed</td>
+</tr>
+<tr>
+<td>Barbed Wire Removal Tools</td>
+<td>ExpansionBoltCutters</td>
+<td>tools to remove barbed wire</td>
+</tr>
+<tr>
+<td>Barbed Wire Removal Time</td>
+<td>300</td>
+<td>seconds to remove barbed wire</td>
+</tr>
+<tr>
+<td>Barbed Wire Removal Cycles</td>
+<td>5</td>
+<td>tool uses to remove barbed wire</td>
+</tr>
+<tr>
+<td>Barbed Wire Raid Tool Damage Percent</td>
+<td>100</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="lock-raiding">Lock Raiding</h2>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Can Raid Wall Locks</td>
+<td>No</td>
+<td>whether locks on walls can be raided</td>
+</tr>
+<tr>
+<td>Can Raid Fence Locks</td>
+<td>No</td>
+<td>whether locks on fences can be raided</td>
+</tr>
+<tr>
+<td>Can Raid Tent Locks</td>
+<td>No</td>
+<td>whether locks on tents can be raided</td>
+</tr>
+<tr>
+<td>Lock On Wall Raid Tool Time Seconds</td>
+<td>900</td>
+<td></td>
+</tr>
+<tr>
+<td>Lock On Fence Raid Tool Time Seconds</td>
+<td>900</td>
+<td></td>
+</tr>
+<tr>
+<td>Lock On Tent Raid Tool Time Seconds</td>
+<td>600</td>
+<td></td>
+</tr>
+<tr>
+<td>Lock Raid Tool Cycles</td>
+<td>5</td>
+<td></td>
+</tr>
+<tr>
+<td>Lock Raid Tool Damage Percent</td>
+<td>100</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="container-lock-raiding">Container Lock Raiding</h2>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Can Raid Container Locks</td>
+<td>Yes</td>
+<td>whether locks on containers can be raided</td>
+</tr>
+<tr>
+<td>Container Lock Raid Uses Schedule</td>
+<td>Yes</td>
+<td>whether container lock raiding follows schedule</td>
+</tr>
+<tr>
+<td>Container Lock Raid Tools</td>
+<td>ExpansionPropaneTorch</td>
+<td>tools to raid container locks</td>
+</tr>
+<tr>
+<td>Container Lock Raid Time</td>
+<td>600</td>
+<td>seconds to raid a container lock</td>
+</tr>
+<tr>
+<td>Container Lock Raid Cycles</td>
+<td>5</td>
+<td>tool uses to raid a container lock</td>
+</tr>
+<tr>
+<td>Lock On Container Raid Tool Damage Percent</td>
+<td>100</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="raid-schedule">Raid Schedule</h2>
+<blockquote>
+<p><strong>Raiding is enabled 24/7 — no time restrictions.</strong></p>
+</blockquote>
+<h2 id="base-building-plus--raid-times">Base Building Plus — Raid Times</h2>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Raid Only Doors</td>
+<td>Yes</td>
+<td>only doors can be raided (not walls)</td>
+</tr>
+<tr>
+<td>Tier 1 Raid Time</td>
+<td>300</td>
+<td>seconds to raid a tier 1 door</td>
+</tr>
+<tr>
+<td>Tier 2 Raid Time</td>
+<td>600</td>
+<td>seconds to raid a tier 2 door</td>
+</tr>
+<tr>
+<td>Tier 3 Raid Time</td>
+<td>1200</td>
+<td>seconds to raid a tier 3 door</td>
+</tr>
+</tbody>
+</table>
+<h2 id="code-lock-raiding">Code Lock Raiding</h2>
+<ul>
+<li><p><strong>BaseItems</strong>: Cannot be raided</p>
+</li>
+<li><p><strong>Cabin</strong>: Cannot be raided</p>
+</li>
+<li><p><strong>Hunting Cabin</strong>: Cannot be raided</p>
+</li>
+</ul>
+<hr>
+<p><em>Auto-generated from server configs on 2026-03-29 08:15. Do not edit manually — changes will be overwritten.</em></p>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          SUDO DayZ Servers &middot; Generated from the <a href="https://github.com/DillanStep/SUDO-Server-Wiki/wiki">server wiki</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>⛏️ Bitcoin Mining Guide — SUDO1 | SUDO DayZ Server Wiki </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="⛏️ Bitcoin Mining Guide — SUDO1 | SUDO DayZ Server Wiki ">
+      
+      <meta name="description" content="SUDO DayZ server documentation - ⛏️ Bitcoin Mining Guide — SUDO1">
+      <link rel="icon" href="../images/favicon.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.png" alt="SUDO Servers">
+            SUDO Servers
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="-bitcoin-mining-guide--sudo1">⛏️ Bitcoin Mining Guide — SUDO1</h1>
+
+<blockquote>
+<p><strong>Max per group:</strong> 3 Mining Rigs | 24 GPUs Total</p>
+</blockquote>
+<hr>
+<h2 id="gpu-specifications">GPU Specifications</h2>
+<p><em>Per rig with 8 GPUs installed</em></p>
+<table>
+<thead>
+<tr>
+<th>GPU Tier</th>
+<th>Hash Rate</th>
+<th>Power Draw</th>
+<th>Battery Life</th>
+<th>Time per Bitcoin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HM_Plus_GPU</td>
+<td>400 / 1600</td>
+<td>1600 / 4800W</td>
+<td>4.0 Days</td>
+<td>24.0 Hours</td>
+</tr>
+<tr>
+<td>HM_Plus_GPU_2080</td>
+<td>600 / 1600</td>
+<td>2000 / 4800W</td>
+<td>3.2 Days</td>
+<td>16.0 Hours</td>
+</tr>
+<tr>
+<td>HM_Plus_GPU_3080</td>
+<td>800 / 1600</td>
+<td>2400 / 4800W</td>
+<td>2.6 Days</td>
+<td>12.0 Hours</td>
+</tr>
+<tr>
+<td>HM_Plus_GPU_4090</td>
+<td>1000 / 1600</td>
+<td>1600 / 4800W</td>
+<td>2.0 Days</td>
+<td>9.5 Hours</td>
+</tr>
+<tr>
+<td>HM_Plus_GPU_5090</td>
+<td>1600 / 1600</td>
+<td>4800 / 4800W</td>
+<td>1.3 Days</td>
+<td>6.0 Hours</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="market-prices">Market Prices</h2>
+<h3 id="shared-components-per-rig">Shared Components (per rig)</h3>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Price</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Board</td>
+<td>150,000</td>
+</tr>
+<tr>
+<td>PC Kit</td>
+<td>25,000</td>
+</tr>
+<tr>
+<td>PSU</td>
+<td>5,000</td>
+</tr>
+<tr>
+<td>USB</td>
+<td>3,000</td>
+</tr>
+<tr>
+<td><strong>Subtotal</strong></td>
+<td><strong>183,000</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="gpus-per-unit">GPUs (per unit)</h3>
+<table>
+<thead>
+<tr>
+<th>GPU</th>
+<th>Price</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HM_Plus_GPU</td>
+<td>50,000</td>
+</tr>
+<tr>
+<td>HM_Plus_GPU_2080</td>
+<td>75,000</td>
+</tr>
+<tr>
+<td>HM_Plus_GPU_3080</td>
+<td>100,000</td>
+</tr>
+<tr>
+<td>HM_Plus_GPU_4090</td>
+<td>125,000</td>
+</tr>
+<tr>
+<td>HM_Plus_GPU_5090</td>
+<td>150,000</td>
+</tr>
+</tbody>
+</table>
+<h3 id="other">Other</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Price</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bitcoin (sell value)</td>
+<td>65,000</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>💡 <strong>Tip:</strong> Components and GPUs can also be obtained by completing missions — no purchase required!</p>
+</blockquote>
+<hr>
+<h2 id="full-group-investment">Full Group Investment</h2>
+<p><em>3 Rigs, 24 GPUs</em></p>
+<table>
+<thead>
+<tr>
+<th>GPU Tier</th>
+<th>GPU Price</th>
+<th>24x GPUs</th>
+<th>3x Shared</th>
+<th>Total Group Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base</td>
+<td>50,000</td>
+<td>1,200,000</td>
+<td>549,000</td>
+<td><strong>1,749,000</strong></td>
+</tr>
+<tr>
+<td>2080</td>
+<td>75,000</td>
+<td>1,800,000</td>
+<td>549,000</td>
+<td><strong>2,349,000</strong></td>
+</tr>
+<tr>
+<td>3080</td>
+<td>100,000</td>
+<td>2,400,000</td>
+<td>549,000</td>
+<td><strong>2,949,000</strong></td>
+</tr>
+<tr>
+<td>4090</td>
+<td>125,000</td>
+<td>3,000,000</td>
+<td>549,000</td>
+<td><strong>3,549,000</strong></td>
+</tr>
+<tr>
+<td>5090</td>
+<td>150,000</td>
+<td>3,600,000</td>
+<td>549,000</td>
+<td><strong>4,149,000</strong></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="daily-production">Daily Production</h2>
+<p><em>3 Rigs running, Bitcoin sell value = 65,000</em></p>
+<table>
+<thead>
+<tr>
+<th>GPU Tier</th>
+<th>Time / BTC</th>
+<th>BTC / Day / Rig</th>
+<th>BTC / Day (x3)</th>
+<th>Daily Revenue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base</td>
+<td>24.0h</td>
+<td>1.00</td>
+<td>3.00</td>
+<td>195,000</td>
+</tr>
+<tr>
+<td>2080</td>
+<td>16.0h</td>
+<td>1.50</td>
+<td>4.50</td>
+<td>292,500</td>
+</tr>
+<tr>
+<td>3080</td>
+<td>12.0h</td>
+<td>2.00</td>
+<td>6.00</td>
+<td>390,000</td>
+</tr>
+<tr>
+<td>4090</td>
+<td>9.5h</td>
+<td>2.53</td>
+<td>7.58</td>
+<td>492,632</td>
+</tr>
+<tr>
+<td>5090</td>
+<td>6.0h</td>
+<td>4.00</td>
+<td>12.00</td>
+<td>780,000</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="break-even-timeline">Break-Even Timeline</h2>
+<p><em>How long until your investment pays for itself</em></p>
+<table>
+<thead>
+<tr>
+<th>GPU Tier</th>
+<th>Group Cost</th>
+<th>Daily Revenue</th>
+<th>Break-Even</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base</td>
+<td>1,749,000</td>
+<td>195,000</td>
+<td>~9.0 days</td>
+</tr>
+<tr>
+<td>2080</td>
+<td>2,349,000</td>
+<td>292,500</td>
+<td>~8.0 days</td>
+</tr>
+<tr>
+<td>3080</td>
+<td>2,949,000</td>
+<td>390,000</td>
+<td>~7.6 days</td>
+</tr>
+<tr>
+<td>4090</td>
+<td>3,549,000</td>
+<td>492,632</td>
+<td>~7.2 days</td>
+</tr>
+<tr>
+<td>5090</td>
+<td>4,149,000</td>
+<td>780,000</td>
+<td>~5.3 days</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="30-day-profit-projection">30-Day Profit Projection</h2>
+<p><em>3 Rigs running full-time</em></p>
+<table>
+<thead>
+<tr>
+<th>GPU Tier</th>
+<th>30-Day Gross</th>
+<th>Investment</th>
+<th>30-Day Net Profit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base</td>
+<td>5,850,000</td>
+<td>1,749,000</td>
+<td><strong>4,101,000</strong></td>
+</tr>
+<tr>
+<td>2080</td>
+<td>8,775,000</td>
+<td>2,349,000</td>
+<td><strong>6,426,000</strong></td>
+</tr>
+<tr>
+<td>3080</td>
+<td>11,700,000</td>
+<td>2,949,000</td>
+<td><strong>8,751,000</strong></td>
+</tr>
+<tr>
+<td>4090</td>
+<td>14,778,947</td>
+<td>3,549,000</td>
+<td><strong>11,229,947</strong></td>
+</tr>
+<tr>
+<td>5090</td>
+<td>23,400,000</td>
+<td>4,149,000</td>
+<td><strong>19,251,000</strong></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="quick-comparison--base-vs-5090">Quick Comparison — Base vs 5090</h2>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Base (3 Rigs)</th>
+<th>5090 (3 Rigs)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Investment</td>
+<td>1,749,000</td>
+<td>4,149,000</td>
+</tr>
+<tr>
+<td>Daily Revenue</td>
+<td>195,000</td>
+<td>780,000</td>
+</tr>
+<tr>
+<td>30-Day Net Profit</td>
+<td>4,101,000</td>
+<td>19,251,000</td>
+</tr>
+<tr>
+<td>Break-Even</td>
+<td>~9.0 days</td>
+<td>~5.3 days</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<blockquote>
+<p>⚠️ <strong>Remember:</strong> Components degrade over time! GPUs, boards, and PSUs take damage each mining tick and will eventually need to be replaced. Factor replacement costs into your long-term plans.</p>
+</blockquote>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          SUDO DayZ Servers &middot; Generated from the <a href="https://github.com/DillanStep/SUDO-Server-Wiki/wiki">server wiki</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>LBmaster Loot &amp; Container System — Complete Reference | SUDO DayZ Server Wiki </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="LBmaster Loot &amp; Container System — Complete Reference | SUDO DayZ Server Wiki ">
+      
+      <meta name="description" content="SUDO DayZ server documentation - LBmaster Loot &amp; Container System — Complete Reference">
+      <link rel="icon" href="../images/favicon.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.png" alt="SUDO Servers">
+            SUDO Servers
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="lbmaster-loot--container-system--complete-reference">LBmaster Loot &amp; Container System — Complete Reference</h1>
+
+<blockquote>
+<p><strong>Server:</strong> SUDO1<br>
+<strong>Last Updated:</strong> April 2, 2026<br>
+<strong>Config Path:</strong> <code>SUDO1\LBmaster\Config\</code></p>
+</blockquote>
+<hr>
+<h2 id="table-of-contents">Table of Contents</h2>
+<ol>
+<li><a href="#1-system-overview">System Overview</a></li>
+<li><a href="#2-global-settings">Global Settings</a></li>
+<li><a href="#3-chest-configurations">Chest Configurations (20)</a></li>
+<li><a href="#4-key-system">Key System</a></li>
+<li><a href="#5-key-drop-locations">Key Drop Locations</a></li>
+<li><a href="#6-preset-lists">Preset Lists (21)</a></li>
+<li><a href="#7-zombie-loot">Zombie Loot</a></li>
+<li><a href="#8-hoverloot-ui">HoverLoot UI</a></li>
+<li><a href="#9-how-it-works--mechanics">How It Works — Mechanics</a></li>
+</ol>
+<hr>
+<h2 id="1-system-overview">1. System Overview</h2>
+<p>LBmaster is a DayZ mod that places loot containers (chests/crates/boxes) at predefined positions across the map. Each container type:</p>
+<ul>
+<li>Spawns at locations from a <strong>position pool</strong> (e.g. &quot;Military&quot;, &quot;Police&quot;, &quot;Fishing&quot;)</li>
+<li>Contains loot defined by a <strong>preset list</strong> from <code>ItemPresets.json</code></li>
+<li>May require a <strong>key</strong> to open</li>
+<li>Respawns on a configurable timer after being looted</li>
+<li>Can be blocked from spawning near Territory Flags</li>
+</ul>
+<p><strong>Files involved:</strong></p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Location</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>config.json</code></td>
+<td><code>Config\LootChests\</code></td>
+<td>Chest spawn configs, key requirements, preset assignments</td>
+</tr>
+<tr>
+<td><code>keynames.json</code></td>
+<td><code>Config\LootChests\</code></td>
+<td>Key display names and descriptions</td>
+</tr>
+<tr>
+<td><code>ZombieLoot.json</code></td>
+<td><code>Config\LootChests\</code></td>
+<td>Zombie cargo/clothing loot overrides</td>
+</tr>
+<tr>
+<td><code>ItemPresets.json</code></td>
+<td><code>Config\Common\</code></td>
+<td>All loot preset definitions (21 preset lists)</td>
+</tr>
+<tr>
+<td><code>HoverLoot\config.json</code></td>
+<td><code>Config\HoverLoot\</code></td>
+<td>Loot preview UI settings</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="2-global-settings">2. Global Settings</h2>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>System Enabled</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Config Version</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Min Player Distance for Respawn</td>
+<td>30m</td>
+</tr>
+<tr>
+<td>Spawn Blocking Item</td>
+<td><code>TerritoryFlag</code> (50m radius)</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="3-chest-configurations">3. Chest Configurations</h2>
+<h3 id="overview-table">Overview Table</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Location</th>
+<th>Display Name</th>
+<th>Spawns</th>
+<th>Key Required</th>
+<th>Preset</th>
+<th>Respawn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Hidden Stashes</td>
+<td>Hidden Stash</td>
+<td>150</td>
+<td>None</td>
+<td><code>Mil_Equipment</code></td>
+<td>10–20 min</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Firefighters</td>
+<td>Firefighter Equipment</td>
+<td>40</td>
+<td>Red Key</td>
+<td><code>Firefighter_Gear</code></td>
+<td>20 min</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Military Barracks</td>
+<td>Military Supply Crate</td>
+<td>30</td>
+<td>Green Key</td>
+<td><code>Mil_Weapons</code></td>
+<td>30–40 min</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Police Stations</td>
+<td>Police Evidence Locker</td>
+<td>20</td>
+<td>Blue Key</td>
+<td><code>Police_Gear</code></td>
+<td>25–35 min</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Hospitals</td>
+<td>Medical Supply Cabinet</td>
+<td>125</td>
+<td>None</td>
+<td><code>Medical_Gear</code></td>
+<td>20–30 min</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Supermarkets</td>
+<td>Food Storage Container</td>
+<td>75</td>
+<td>None</td>
+<td><code>Food_Civilian</code></td>
+<td>15–25 min</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Industrial Sites</td>
+<td>Tool Chest</td>
+<td>150</td>
+<td>None</td>
+<td><code>Industrial_Tools</code></td>
+<td>17–27 min</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Prison Blocks</td>
+<td>Prison Supply Cache</td>
+<td>20</td>
+<td>Grey Key (85%)</td>
+<td><code>Prison_Weapons</code></td>
+<td>40–60 min</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Schools</td>
+<td>Cassette</td>
+<td>50</td>
+<td>None</td>
+<td><code>Preset_Cassette</code></td>
+<td>13–23 min</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Offices</td>
+<td>Office Filing Cabinet</td>
+<td>25</td>
+<td>None</td>
+<td><code>Office_Loot</code></td>
+<td>17–27 min</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Churches</td>
+<td>Church Donation Box</td>
+<td>75</td>
+<td>None</td>
+<td><code>Preset_Sneakers</code></td>
+<td>20–30 min</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Farms</td>
+<td>Farm Supply Crate</td>
+<td>25</td>
+<td>None</td>
+<td><code>Farm_Supplies</code></td>
+<td>18–28 min</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Hunting Stands</td>
+<td>Hunter's Cache</td>
+<td>14</td>
+<td>None</td>
+<td><code>Preset_Weapons_Medium</code></td>
+<td>30–40 min</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Castles</td>
+<td>Ancient Treasure Chest</td>
+<td>10</td>
+<td>Yellow Key (90%)</td>
+<td><code>Castle_Treasure</code></td>
+<td>60–80 min</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Wrecks</td>
+<td>Wreckage Container</td>
+<td>10</td>
+<td>None</td>
+<td><code>Mil_Equipment</code></td>
+<td>25–35 min</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Lighthouses</td>
+<td>Lighthouse Storage</td>
+<td>8</td>
+<td>None</td>
+<td><code>Lighthouse_Loot</code></td>
+<td>23–33 min</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Fishing Spots</td>
+<td>Fishing Tackle Box</td>
+<td>125</td>
+<td>None</td>
+<td><code>Preset_Fishing</code></td>
+<td>15–25 min</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Greenhouses</td>
+<td>Garden Supply Box</td>
+<td>27</td>
+<td>None</td>
+<td><code>Greenhouse</code></td>
+<td>13–23 min</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Underground Bunker</td>
+<td>Underground Bunker Cache</td>
+<td>50</td>
+<td>Black Key</td>
+<td><code>Bunker_Loot</code></td>
+<td>60–90 min</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Medical Stims</td>
+<td>Advanced Medical Supply Cache</td>
+<td>15</td>
+<td>White Key</td>
+<td><code>Medical_Stims_Rare</code></td>
+<td>40–60 min</td>
+</tr>
+</tbody>
+</table>
+<h3 id="detailed-chest-configs">Detailed Chest Configs</h3>
+<hr>
+<h4 id="1-hidden-stashes">1. Hidden Stashes</h4>
+<ul>
+<li><strong>Position Pool:</strong> <code>Hidden_Stashes</code></li>
+<li><strong>Chest Models:</strong> <code>LB_LC_StashBarrelGreen</code>, <code>LB_LC_StashBarrelRed</code>, <code>LB_LC_StashBarrelYellow</code>, <code>LB_LC_StashBarrelBlue</code></li>
+<li><strong>Keys:</strong> None</li>
+<li><strong>Loot Preset:</strong> <code>Mil_Equipment</code> (Military_Gear)</li>
+<li><strong>Max Spawns:</strong> 150 (0.5% spawn percent)</li>
+<li><strong>Respawn:</strong> 600–1200s</li>
+<li><strong>Notes:</strong> These are the primary key-finding locations. Keys to most locked chests drop here.</li>
+</ul>
+<h4 id="2-firefighters">2. Firefighters</h4>
+<ul>
+<li><strong>Position Pool:</strong> <code>Firefighter</code></li>
+<li><strong>Chest Models:</strong> <code>LB_LC_FileCabinet_Red</code></li>
+<li><strong>Keys:</strong> <code>LB_LC_Key1_Red</code> — Firefighter Key (use time: 10s, key dmg: 0.5, 100% success)</li>
+<li><strong>Loot Preset:</strong> <code>Firefighter_Gear</code> (Firefighter)</li>
+<li><strong>Max Spawns:</strong> 40</li>
+<li><strong>Respawn:</strong> 1200s</li>
+</ul>
+<h4 id="3-military-barracks">3. Military Barracks</h4>
+<ul>
+<li><strong>Position Pool:</strong> <code>Military</code></li>
+<li><strong>Chest Models:</strong> <code>LB_LC_Military3_Green</code>, <code>LB_LC_Military4_Black</code></li>
+<li><strong>Keys:</strong> <code>LB_LC_Key1_Green</code> — Military Key (use time: 15s, key dmg: 0.3, 100% success)</li>
+<li><strong>Loot Preset:</strong> <code>Mil_Weapons</code> (Military_Gear)</li>
+<li><strong>Max Spawns:</strong> 30</li>
+<li><strong>Respawn:</strong> 1800–2400s</li>
+<li><strong>Notes:</strong> Has spawn timer laptop enabled</li>
+</ul>
+<h4 id="4-police-stations">4. Police Stations</h4>
+<ul>
+<li><strong>Position Pool:</strong> <code>Police</code></li>
+<li><strong>Chest Models:</strong> <code>LB_LC_Safe_1</code></li>
+<li><strong>Keys:</strong> <code>LB_LC_Key1_Blue</code> — Police Evidence Key (use time: 12s, key dmg: 0.4, 100% success)</li>
+<li><strong>Loot Preset:</strong> <code>Police_Gear</code> (Police)</li>
+<li><strong>Max Spawns:</strong> 20</li>
+<li><strong>Respawn:</strong> 1500–2100s</li>
+</ul>
+<h4 id="5-hospitals">5. Hospitals</h4>
+<ul>
+<li><strong>Position Pool:</strong> <code>Medical</code></li>
+<li><strong>Chest Models:</strong> <code>LB_LC_Medic_MetalCabinet</code>, <code>LB_LC_Medic_MetalKit_Red</code>, <code>LB_LC_Medic_Metal_Small</code></li>
+<li><strong>Keys:</strong> None</li>
+<li><strong>Loot Preset:</strong> <code>Medical_Gear</code> (Medical)</li>
+<li><strong>Max Spawns:</strong> 125</li>
+<li><strong>Respawn:</strong> 1200–1800s</li>
+<li><strong>Notes:</strong> White Key (Medical Stim) drops here at 8% chance</li>
+</ul>
+<h4 id="6-supermarkets">6. Supermarkets</h4>
+<ul>
+<li><strong>Position Pool:</strong> <code>Store</code></li>
+<li><strong>Chest Models:</strong> <code>LB_LC_FruitBox_1</code>, <code>_2</code>, <code>_3</code>, <code>_4</code></li>
+<li><strong>Keys:</strong> None</li>
+<li><strong>Loot Preset:</strong> <code>Food_Civilian</code> (Civilian)</li>
+<li><strong>Max Spawns:</strong> 75</li>
+<li><strong>Respawn:</strong> 900–1500s</li>
+<li><strong>Notes:</strong> Red Key (Firefighter) and Yellow Key (Castle) drop here at 10% chance</li>
+</ul>
+<h4 id="7-industrial-sites">7. Industrial Sites</h4>
+<ul>
+<li><strong>Position Pool:</strong> <code>Industrial</code></li>
+<li><strong>Chest Models:</strong> <code>LB_LC_ToolDrawer_Big_Red</code>, <code>_Blue</code>, <code>LB_LC_Civ_ToolBox</code>, <code>LB_LC_HoseBox</code></li>
+<li><strong>Keys:</strong> None</li>
+<li><strong>Loot Preset:</strong> <code>Industrial_Tools</code> (Industrial)</li>
+<li><strong>Max Spawns:</strong> 150</li>
+<li><strong>Respawn:</strong> 1000–1600s</li>
+</ul>
+<h4 id="8-prison-blocks">8. Prison Blocks</h4>
+<ul>
+<li><strong>Position Pool:</strong> <code>Prison</code></li>
+<li><strong>Chest Models:</strong> <code>LB_LC_Door_Prison</code>, <code>LB_LC_Safe_2</code></li>
+<li><strong>Keys:</strong> <code>LB_LC_Key1_Grey</code> — Prison Guard Key (use time: 20s, key dmg: 0.5, <strong>85% success</strong>)</li>
+<li><strong>Loot Preset:</strong> <code>Prison_Weapons</code> (Prison_Loot)</li>
+<li><strong>Max Spawns:</strong> 20</li>
+<li><strong>Respawn:</strong> 2400–3600s</li>
+<li><strong>Notes:</strong> 15% chance key fails to open — highest risk chest</li>
+</ul>
+<h4 id="9-schools">9. Schools</h4>
+<ul>
+<li><strong>Position Pool:</strong> <code>School</code></li>
+<li><strong>Chest Models:</strong> <code>LB_LC_FileCabinet_Black</code>, <code>_Blue</code>, <code>_Green</code>, <code>_Grey</code>, <code>_LightBlue</code>, <code>_Red</code>, <code>_Yellow</code></li>
+<li><strong>Keys:</strong> None</li>
+<li><strong>Loot Preset:</strong> <code>Preset_Cassette</code> (Cassette)</li>
+<li><strong>Max Spawns:</strong> 50</li>
+<li><strong>Respawn:</strong> 800–1400s</li>
+<li><strong>Notes:</strong> Loot health min 0.63. Contains 1,358 cassette tape variants.</li>
+</ul>
+<h4 id="10-offices">10. Offices</h4>
+<ul>
+<li><strong>Position Pool:</strong> <code>Office</code></li>
+<li><strong>Chest Models:</strong> <code>LB_LC_FileCabinet_Grey</code>, <code>_Black</code>, <code>LB_LC_Civ_Suitcase</code></li>
+<li><strong>Keys:</strong> None</li>
+<li><strong>Loot Preset:</strong> <code>Office_Loot</code> (Office_Loot)</li>
+<li><strong>Max Spawns:</strong> 25</li>
+<li><strong>Respawn:</strong> 1000–1600s</li>
+<li><strong>Loot Health:</strong> 0.4–0.9</li>
+</ul>
+<h4 id="11-churches">11. Churches</h4>
+<ul>
+<li><strong>Position Pool:</strong> <code>Church</code></li>
+<li><strong>Chest Models:</strong> <code>LB_LC_ShoeBox_1</code> through <code>_5</code></li>
+<li><strong>Keys:</strong> None</li>
+<li><strong>Loot Preset:</strong> <code>Preset_Sneakers</code> (Sneakers)</li>
+<li><strong>Max Spawns:</strong> 75</li>
+<li><strong>Respawn:</strong> 1200–1800s</li>
+</ul>
+<h4 id="12-farms">12. Farms</h4>
+<ul>
+<li><strong>Position Pool:</strong> <code>Farm</code></li>
+<li><strong>Chest Models:</strong> <code>LB_LC_Civ_ArmyBox</code>, <code>LB_LC_Civ_WoodenBox</code>, <code>LB_LC_FruitBox_3</code></li>
+<li><strong>Keys:</strong> None</li>
+<li><strong>Loot Preset:</strong> <code>Farm_Supplies</code> (Farm_Supplies)</li>
+<li><strong>Max Spawns:</strong> 25</li>
+<li><strong>Respawn:</strong> 1100–1700s</li>
+</ul>
+<h4 id="13-hunting-stands">13. Hunting Stands</h4>
+<ul>
+<li><strong>Position Pool:</strong> <code>Hunting</code></li>
+<li><strong>Chest Models:</strong> <code>LB_LC_Civ_IronBox</code>, <code>LB_LC_Civ_WeaponBox</code></li>
+<li><strong>Keys:</strong> None</li>
+<li><strong>Loot Preset:</strong> <code>Preset_Weapons_Medium</code> (Default)</li>
+<li><strong>Max Spawns:</strong> 14</li>
+<li><strong>Respawn:</strong> 1800–2400s</li>
+</ul>
+<h4 id="14-castles">14. Castles</h4>
+<ul>
+<li><strong>Position Pool:</strong> <code>Castle</code></li>
+<li><strong>Chest Models:</strong> <code>LB_LC_Safe_1</code>, <code>LB_LC_Civ_IronBox</code></li>
+<li><strong>Keys:</strong> <code>LB_LC_Key1_Yellow</code> — Castle Treasure Key (use time: 25s, key dmg: 0.2, <strong>90% success</strong>)</li>
+<li><strong>Loot Preset:</strong> <code>Castle_Treasure</code> (Castle_Treasure)</li>
+<li><strong>Max Spawns:</strong> 10</li>
+<li><strong>Respawn:</strong> 3600–4800s</li>
+<li><strong>Notes:</strong> Notification text configured but disabled. Very long respawn.</li>
+</ul>
+<h4 id="15-wrecks">15. Wrecks</h4>
+<ul>
+<li><strong>Position Pool:</strong> <code>Wreck</code></li>
+<li><strong>Chest Models:</strong> <code>LB_LC_Military1_Black</code>, <code>LB_LC_Military2_Black</code>, <code>LB_LC_Civ_ArmyBox</code></li>
+<li><strong>Keys:</strong> None</li>
+<li><strong>Loot Preset:</strong> <code>Mil_Equipment</code> (Military_Gear)</li>
+<li><strong>Max Spawns:</strong> 10</li>
+<li><strong>Respawn:</strong> 1500–2100s</li>
+<li><strong>Loot Health:</strong> 0.3–0.7 (damaged loot)</li>
+</ul>
+<h4 id="16-lighthouses">16. Lighthouses</h4>
+<ul>
+<li><strong>Position Pool:</strong> <code>Lighthouse</code></li>
+<li><strong>Chest Models:</strong> <code>LB_LC_Cooler_Green</code>, <code>LB_LC_Civ_ToolBox</code></li>
+<li><strong>Keys:</strong> None</li>
+<li><strong>Loot Preset:</strong> <code>Lighthouse_Loot</code> (Lighthouse_Loot)</li>
+<li><strong>Max Spawns:</strong> 8</li>
+<li><strong>Respawn:</strong> 1400–2000s</li>
+</ul>
+<h4 id="17-fishing-spots">17. Fishing Spots</h4>
+<ul>
+<li><strong>Position Pool:</strong> <code>Fishing</code></li>
+<li><strong>Chest Models:</strong> <code>LB_LC_Cooler_Blue</code>, <code>_Green</code>, <code>_Red</code></li>
+<li><strong>Keys:</strong> None</li>
+<li><strong>Loot Preset:</strong> <code>Preset_Fishing</code> (Fishing)</li>
+<li><strong>Max Spawns:</strong> 125</li>
+<li><strong>Respawn:</strong> 900–1500s</li>
+</ul>
+<h4 id="18-greenhouses">18. Greenhouses</h4>
+<ul>
+<li><strong>Position Pool:</strong> <code>Greenhouse</code></li>
+<li><strong>Chest Models:</strong> <code>LB_LC_FruitBox_4</code>, <code>LB_LC_Civ_WoodenBox</code></li>
+<li><strong>Keys:</strong> None</li>
+<li><strong>Loot Preset:</strong> <code>Greenhouse</code> (Greenhouse)</li>
+<li><strong>Max Spawns:</strong> 27</li>
+<li><strong>Respawn:</strong> 800–1400s</li>
+</ul>
+<h4 id="19-underground-bunker">19. Underground Bunker</h4>
+<ul>
+<li><strong>Position Pool:</strong> <code>Underground</code></li>
+<li><strong>Chest Models:</strong> <code>LB_LC_Military2_Sand</code></li>
+<li><strong>Keys:</strong> <code>LB_LC_Key1_Black</code> — Bunker Access Card</li>
+<li><strong>Loot Preset:</strong> <code>Bunker_Loot</code> (Bunker_Loot)</li>
+<li><strong>Max Spawns:</strong> 50</li>
+<li><strong>Respawn:</strong> 3600–5400s</li>
+<li><strong>Notes:</strong> Saves opened state over restart. Notification text configured but disabled. Elite top-tier loot.</li>
+<li><strong>Description:</strong> <em>High-security underground weapons cache containing elite military hardware. Requires: Bunker Access Card (Black). Extremely rare and highly contested!</em></li>
+</ul>
+<h4 id="20-medical-stims-special">20. Medical Stims Special</h4>
+<ul>
+<li><strong>Position Pool:</strong> <code>Medical</code></li>
+<li><strong>Chest Models:</strong> <code>LB_LC_Medic_Steel_Small</code>, <code>LB_LC_Safe_1</code></li>
+<li><strong>Keys:</strong> <code>LB_LC_Key1_White</code> — Medical Stim Key (use time: 10s, key dmg: 0.3, 100% success)</li>
+<li><strong>Loot Preset:</strong> <code>Medical_Stims_Rare</code> (Medical)</li>
+<li><strong>Max Spawns:</strong> 15</li>
+<li><strong>Respawn:</strong> 2400–3600s</li>
+<li><strong>Open Delay:</strong> 3 seconds</li>
+<li><strong>Notes:</strong> Saves both opened and closed state over restart. Has notification icon.</li>
+<li><strong>Description:</strong> <em>Rare experimental medical stims with powerful healing properties. Requires: Medical Stim Key (White). Very limited supply - Handle with care!</em></li>
+</ul>
+<hr>
+<h2 id="4-key-system">4. Key System</h2>
+<h3 id="active-keys-7-in-use-by-chests">Active Keys (7 in use by chests)</h3>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Display Name</th>
+<th>Used By Chest</th>
+<th>Success Rate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LB_LC_Key1_Black</code></td>
+<td>Bunker Access Card</td>
+<td>Underground Bunker</td>
+<td>100%</td>
+</tr>
+<tr>
+<td><code>LB_LC_Key1_Blue</code></td>
+<td>Police Evidence Key</td>
+<td>Police Stations</td>
+<td>100%</td>
+</tr>
+<tr>
+<td><code>LB_LC_Key1_Green</code></td>
+<td>Military Key</td>
+<td>Military Barracks</td>
+<td>100%</td>
+</tr>
+<tr>
+<td><code>LB_LC_Key1_Grey</code></td>
+<td>Prison Guard Key</td>
+<td>Prison Blocks</td>
+<td><strong>85%</strong></td>
+</tr>
+<tr>
+<td><code>LB_LC_Key1_Red</code></td>
+<td>Firefighter Key</td>
+<td>Firefighters</td>
+<td>100%</td>
+</tr>
+<tr>
+<td><code>LB_LC_Key1_White</code></td>
+<td>Medical Stim Key</td>
+<td>Medical Stims Special</td>
+<td>100%</td>
+</tr>
+<tr>
+<td><code>LB_LC_Key1_Yellow</code></td>
+<td>Castle Treasure Key</td>
+<td>Castles</td>
+<td><strong>90%</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="named-but-unused-keys">Named but Unused Keys</h3>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Display Name</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LB_LC_Key1_Orange</code></td>
+<td>Lab Access Key</td>
+<td><em>Worn key card granting access to underground laboratory facilities.</em></td>
+</tr>
+<tr>
+<td><code>LB_LC_Key1_Violet</code></td>
+<td>Crash Site Recovery Key</td>
+<td><em>Military recovery key for secured crash site containers.</em></td>
+</tr>
+</tbody>
+</table>
+<h3 id="unconfigured-key2-set">Unconfigured Key2 Set</h3>
+<p>All 9 <code>LB_LC_Key2_*</code> variants (Black, Blue, Green, Grey, Orange, Red, Violet, White, Yellow) are placeholder keys with default names and &quot;Edit me too!&quot; descriptions. Available for future use.</p>
+<hr>
+<h2 id="5-key-drop-locations">5. Key Drop Locations</h2>
+<p>Keys drop as rare loot from <strong>unlocked</strong> containers to avoid circular requirements:</p>
+<table>
+<thead>
+<tr>
+<th>Drop Location</th>
+<th>Chance</th>
+<th>Keys Available</th>
+<th>How It Works</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Hidden Stashes</strong> (Military)</td>
+<td><strong>12%</strong> per chest</td>
+<td>Blue, Green, Grey, Black</td>
+<td><code>MilKeys_Drop</code> sub-preset in <code>Mil_Equipment</code>. Picks 1 random key.</td>
+</tr>
+<tr>
+<td><strong>Supermarkets</strong> (Civilian)</td>
+<td><strong>10%</strong> per chest</td>
+<td>Red, Yellow</td>
+<td><code>CivKeys_Drop</code> sub-preset in <code>Food_Civilian</code>. Picks 1 random key.</td>
+</tr>
+<tr>
+<td><strong>Hospitals</strong> (Medical)</td>
+<td><strong>8%</strong> per chest</td>
+<td>White</td>
+<td><code>MedKeys_Drop</code> sub-preset in <code>Medical_Gear</code>. Always White key.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="key-economy-flow">Key Economy Flow</h3>
+<pre><code>Hidden Stashes (150 spawns, no key)
+  ├── Blue Key  → Police Stations (20 spawns)
+  ├── Green Key → Military Barracks (30 spawns)
+  ├── Grey Key  → Prison Blocks (20 spawns, 85% success)
+  └── Black Key → Underground Bunker (50 spawns)
+
+Supermarkets (75 spawns, no key)
+  ├── Red Key    → Firefighter Stations (40 spawns)
+  └── Yellow Key → Castles (10 spawns, 90% success)
+
+Hospitals (125 spawns, no key)
+  └── White Key  → Medical Stims Special (15 spawns)
+</code></pre>
+<hr>
+<h2 id="6-preset-lists">6. Preset Lists</h2>
+<h3 id="how-presets-work">How Presets Work</h3>
+<p>Each preset list has two sections:</p>
+<ul>
+<li><strong><code>base[]</code></strong> — Hierarchy of selection logic (sub-presets referencing other sub-presets or items)</li>
+<li><strong><code>items[]</code></strong> — Leaf-node item definitions with actual DayZ classnames</li>
+</ul>
+<p>Key properties:</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>individualChance: 1</code></td>
+<td><strong>Random pick</strong> — rolls chance for each item in the list independently</td>
+</tr>
+<tr>
+<td><code>individualChance: 0</code></td>
+<td><strong>Give all</strong> — tries to spawn every item in the list</td>
+</tr>
+<tr>
+<td><code>chance</code></td>
+<td>Probability (0.0–1.0) that this sub-preset activates when selected</td>
+</tr>
+<tr>
+<td><code>root: 1</code></td>
+<td>Entry point — the system starts evaluating from root entries</td>
+</tr>
+<tr>
+<td><code>root: 0</code></td>
+<td>Sub-preset — only runs when referenced by a parent's <code>items[]</code></td>
+</tr>
+<tr>
+<td><code>minSpawnTries / maxSpawnTries</code></td>
+<td>How many items to pick from this sub-preset</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h3 id="preset-1-default">Preset 1: Default</h3>
+<blockquote>
+<p>Used by: Hunting Stands (<code>Preset_Weapons_Medium</code>)</p>
+</blockquote>
+<p><strong>Base Hierarchy:</strong></p>
+<pre><code>ROOT: Preset_Weapons_Medium (random-pick, 1–1)
+  ├── Preset_M4A1 (give-all) → M4A1 + STANAG mags + scope
+  ├── Preset_SVD (give-all) → SVD + ammo
+  └── Preset_SKS (give-all) → SKS + ammo + PUScopeOptic
+
+ROOT: Preset_Military_Clothing (random-pick, 1–1)
+  ├── TTSKO set (give-all) → full outfit + vest
+  ├── Green set (give-all) → full outfit + vest
+  └── Black set (give-all) → full outfit + vest
+
+ROOT: Preset_Vanilla_Loadout (random-pick, 1–1)
+  ├── Clothes → 5 color variants
+  └── Items → food, lights, rags
+</code></pre>
+<p><strong>Item definitions:</strong> 64</p>
+<hr>
+<h3 id="preset-2-firefighter">Preset 2: Firefighter</h3>
+<blockquote>
+<p>Used by: Firefighter chest (Red Key required)</p>
+</blockquote>
+<p><strong>Base Hierarchy:</strong></p>
+<pre><code>ROOT: Firefighter_Gear (random-pick, 2–6 picks)
+  ├── Firefighter_Clothing (80%, 1–1) → 11 clothing items
+  ├── Firefighter_Tools (90%, 1–2) → 9 tools
+  └── Firefighter_Medical (70%, 1–3) → 9 medical items
+</code></pre>
+<p><strong>Item definitions:</strong> 29</p>
+<hr>
+<h3 id="preset-3-police">Preset 3: Police</h3>
+<blockquote>
+<p>Used by: Police Stations (Blue Key required)</p>
+</blockquote>
+<p><strong>Base Hierarchy:</strong></p>
+<pre><code>ROOT: Police_Gear (random-pick, 1–1 pick)
+  ├── Police_Weapons (70%, 1–2) → 8 vanilla weapons/ammo
+  ├── Police_Clothing (80%, 1–2) → 7 police outfit items
+  ├── Police_Equipment (90%, 1–3) → 6 utility items
+  ├── Snafu_Pistols (60%, 1–5) → 13 modded pistols (each with suppressor sub-preset)
+  └── Snafu_SubMachine (100%, 1–2) → 13 modded SMGs (each with optics/suppressors/lights)
+</code></pre>
+<p><strong>Item definitions:</strong> 47 (includes weapon+attachment combos)</p>
+<hr>
+<h3 id="preset-4-medical">Preset 4: Medical</h3>
+<blockquote>
+<p>Used by: Hospitals (no key) + Medical Stims Special (White Key)</p>
+</blockquote>
+<p><strong>Base Hierarchy:</strong></p>
+<pre><code>ROOT: Medical_Gear (random-pick, 3–5 picks)
+  ├── Medical_Supplies (100%, 2–3) → 7 bandages/bags/IVs
+  ├── Medical_Equipment (90%, 1–3) → 10 drugs/disinfectants
+  ├── Medical_Stims_Rare (70%, 1–2) → 10 CZ stim colors + case
+  └── MedKeys_Drop (8%, 1–1) → White Key
+</code></pre>
+<p><strong>Item definitions:</strong> 28</p>
+<hr>
+<h3 id="preset-5-civilian">Preset 5: Civilian</h3>
+<blockquote>
+<p>Used by: Supermarkets (no key)</p>
+</blockquote>
+<p><strong>Base Hierarchy:</strong></p>
+<pre><code>ROOT: Food_Civilian (random-pick, 1–5 picks)
+  ├── Canned_Food (90%, 1–2) → 6 canned goods
+  ├── Fresh_Food (70%, 1–3) → 6 fruits/vegetables
+  ├── CivKeys_Drop (10%, 1–1) → Red Key, Yellow Key
+  ├── Drinks (80%, 1–2) → 5 sodas/water
+  ├── Civilian_Items (60%, 1–4) → 7 utility items (rope, tape, knife, etc.)
+  ├── MFP_MRE (100%, 1–1) → 7 MRE types
+  ├── MFP_Drinks (100%, 1–1) → 36 sodas/beers
+  ├── MFP_Chocolate (100%, 1–1) → 29 candy bars
+  ├── MFP_Cereal (100%, 1–1) → 9 cereals
+  ├── MFP_Chips (100%, 1–1) → 12 chip bags
+  ├── MFP_Jerky (100%, 1–1) → 5 jerky types
+  ├── MFP_Cans_Misc (100%, 1–1) → 17 misc canned goods
+  └── MFP_Candy (100%, 1–1) → 14 candy types
+</code></pre>
+<p><strong>Item definitions:</strong> 155</p>
+<hr>
+<h3 id="preset-6-industrial">Preset 6: Industrial</h3>
+<blockquote>
+<p>Used by: Industrial Sites (no key)</p>
+</blockquote>
+<p><strong>Base Hierarchy:</strong></p>
+<pre><code>ROOT: Industrial_Tools (random-pick, 2–4 picks)
+  ├── Tools (90%, 1–2) → 8 hand tools
+  ├── Construction_Materials (80%, 1–3) → 7 building materials
+  ├── BBP (70%, 1–4) → 2 base building items
+  ├── Preset_AV_Water (give-all, 1–1) → 6 water system kits
+  ├── Preset_Drug_Equipment (give-all, 1–1) → 13 lab equipment kits
+  ├── Preset_Drug_Barrel (give-all, 1–1) → 4 chemical barrels
+  ├── Preset_Drug_Ingredients (give-all, 1–1) → 16 chemical ingredients
+  └── Preset_Drug_BindingAgents (30%, 1–1) → binding agents
+</code></pre>
+<p><strong>Item definitions:</strong> 55</p>
+<hr>
+<h3 id="preset-7-prison_loot">Preset 7: Prison_Loot</h3>
+<blockquote>
+<p>Used by: Prison Blocks (Grey Key, 85% success)</p>
+</blockquote>
+<p><strong>Base Hierarchy (3 root entries):</strong></p>
+<pre><code>ROOT: Prison_Weapons (80%, 1–2 picks)
+  ├── Prison_Pistols (60%, 1–2) → 6 pistols
+  ├── Prison_SMGs (40%, 1–1) → 4 SMGs
+  └── Prison_Melee (70%, 1–2) → 5 melee weapons
+
+ROOT: Prison_Contraband (70%, 1–3 picks)
+  ├── Prison_Drugs (50%, 1–2) → 4 drug bricks
+  ├── Prison_Currency (30%, 1–2) → gold/silver bars + cash
+  └── Prison_Keys (20%, 1–1) → 3 DNA keycards
+
+ROOT: Prison_Supplies (90%, 1–2 picks)
+  ├── Prison_Medical (80%, 1–2) → 4 medical items
+  └── Prison_Tools (70%, 1–2) → 5 tools
+</code></pre>
+<p><strong>Item definitions:</strong> 34</p>
+<hr>
+<h3 id="preset-8-military_gear">Preset 8: Military_Gear</h3>
+<blockquote>
+<p>Used by: Hidden Stashes + Wrecks (<code>Mil_Equipment</code>), Military Barracks (<code>Mil_Weapons</code>)</p>
+</blockquote>
+<p><strong>Base Hierarchy (3 root entries):</strong></p>
+<pre><code>ROOT: Mil_Weapons (85%, 1–3 picks)
+  ├── Mil_M4A1, Mil_AKM, Mil_SVD, Mil_VSS (vanilla weapons)
+  ├── Snafu_Rifles (40%, 1–1) → 8 modded assault rifles
+  ├── Snafu_Snipers_Rare (10%, 1–1) → 4 modded snipers
+  └── Snafu_HMGs_UltraRare (5%, 1–1) → 4 modded HMGs
+
+ROOT: Mil_Clothing (90%, 1–3 picks)
+  └── 5 clothing items (pants, jacket, boots, helmet)
+
+ROOT: Mil_Equipment (100%, 2–4 picks)
+  ├── Mil_Vest, Mil_Backpack, Mil_Ammo, Mil_Optics
+  └── MilKeys_Drop (12%, 1–1) → Blue, Green, Grey, Black keys
+</code></pre>
+<p><strong>Item definitions:</strong> 33</p>
+<hr>
+<h3 id="preset-9-keycards">Preset 9: KeyCards</h3>
+<blockquote>
+<p>Admin/Event preset — not used by any chest config</p>
+</blockquote>
+<p><strong>Base Hierarchy:</strong></p>
+<pre><code>ROOT: KeyCards_All (random-pick, 1–2 picks)
+  ├── LB_Key_Police → Blue Key
+  ├── LB_Key_Military → Green Key
+  ├── LB_Key_Prison → Grey Key
+  ├── LB_Key_Firefighter → Red Key
+  ├── DNA_Keycards → 5 DNA keycards
+  ├── Hunter_BunkerKey → HM_Bunker_Key
+  ├── LB_Key_Castle → Yellow Key
+  └── LB_Key_MedStims → White Key
+</code></pre>
+<p><strong>Item definitions:</strong> 12</p>
+<hr>
+<h3 id="preset-10-greenhouse">Preset 10: Greenhouse</h3>
+<blockquote>
+<p>Used by: Greenhouses (no key)</p>
+</blockquote>
+<p><strong>Base Hierarchy:</strong></p>
+<pre><code>ROOT: Greenhouse (random-pick, 1–1)
+  ├── Default_Seeds (100%, 1–3) → 5 vanilla seed packs + GardenLime
+  ├── iM7_Seeds (100%, 1–5) → 9 iM7 drug seed packs
+  ├── Mushroom (100%, 1–3) → 9 mushroom types
+  └── GH_Fresh_Food (70%, 1–3) → 6 fruits/vegetables
+</code></pre>
+<p><strong>Item definitions:</strong> 30</p>
+<hr>
+<h3 id="preset-11-fishing">Preset 11: Fishing</h3>
+<blockquote>
+<p>Used by: Fishing Spots (no key)</p>
+</blockquote>
+<p><strong>Base Hierarchy:</strong></p>
+<pre><code>ROOT: Preset_Fishing (random-pick, 2–4 picks)
+  ├── Preset_Fishing_Rods (100%, 1–3) → 7 rods (vanilla + Gebs colored + repair kit)
+  ├── Preset_Fishing_Misc (100%, 1–1) → 6 Gebs fish knives
+  ├── Preset_Fishing_Containers (100%, 1–6) → 22 tackle boxes/containers
+  ├── Preset_Fishing_Bait (100%, 1–6) → 15 bait types
+  └── Preset_Fishing_Clothing (30%, 1–1) → 3 fishing outfit pieces
+</code></pre>
+<p><strong>Item definitions:</strong> 53</p>
+<hr>
+<h3 id="preset-12-cassette">Preset 12: Cassette</h3>
+<blockquote>
+<p>Used by: Schools (no key)</p>
+</blockquote>
+<p><strong>Base Hierarchy:</strong></p>
+<pre><code>ROOT: Preset_Cassette (give-all, 1–30 picks)
+  └── 1,358 cassette tape items
+</code></pre>
+<p><strong>Item definitions:</strong> 1,358</p>
+<hr>
+<h3 id="preset-13-sneakers">Preset 13: Sneakers</h3>
+<blockquote>
+<p>Used by: Churches (no key)</p>
+</blockquote>
+<p><strong>Base Hierarchy:</strong></p>
+<pre><code>ROOT: Preset_Sneakers (give-all, 1–10 picks)
+  └── 56 sneaker models (Air Force 1s, Jordan 1s/4s, etc.)
+</code></pre>
+<p><strong>Item definitions:</strong> 56</p>
+<hr>
+<h3 id="preset-14-castle_treasure">Preset 14: Castle_Treasure</h3>
+<blockquote>
+<p>Used by: Castles (Yellow Key, 90% success)</p>
+</blockquote>
+<p><strong>Base Hierarchy:</strong></p>
+<pre><code>ROOT: Castle_Treasure (random-pick, 2–4 picks)
+  ├── Castle_Valuables (90%, 1–3) → Gold Bar, Silver Bar, Hryvnia
+  ├── Castle_Weapons (60%, 1–1) → SVD, M4A1, AKM, FRF2, M110
+  └── Castle_Rare (20%, 1–2) → DNA Purple/Red, NVGoggles, PlateCarrier, Nightforce scope
+</code></pre>
+<p><strong>Item definitions:</strong> 13</p>
+<hr>
+<h3 id="preset-15-office_loot">Preset 15: Office_Loot</h3>
+<blockquote>
+<p>Used by: Offices (no key)</p>
+</blockquote>
+<p><strong>Base Hierarchy:</strong></p>
+<pre><code>ROOT: Office_Loot (random-pick, 2–4 picks)
+  ├── Office_Electronics (90%, 1–2) → Battery, Radio, Flashlight, Compass
+  ├── Office_Supplies (80%, 1–3) → DuctTape, Pen, Paper, Matchbox
+  └── Office_Valuables (30%, 1–1) → Silver/Gold Bar, DNA Yellow, Hryvnia
+</code></pre>
+<p><strong>Item definitions:</strong> 12</p>
+<hr>
+<h3 id="preset-16-farm_supplies">Preset 16: Farm_Supplies</h3>
+<blockquote>
+<p>Used by: Farms (no key)</p>
+</blockquote>
+<p><strong>Base Hierarchy:</strong></p>
+<pre><code>ROOT: Farm_Supplies (random-pick, 2–5 picks)
+  ├── Farm_Seeds (90%, 1–6) → 5 seed types + GardenLime
+  ├── Farm_Tools (80%, 1–2) → 5 tools
+  ├── Farm_Food (70%, 1–3) → 6 fruits/vegetables
+  ├── Farm_Animal (40%, 1–1) → 4 animal pelts
+  ├── Farm_DrugSeeds (40%, 1–2) → 18 iM7 drug seeds (individual + packs)
+  └── Farm_Spores (20%, 1–1) → 5 mushroom spore syringes
+</code></pre>
+<p><strong>Item definitions:</strong> 44</p>
+<hr>
+<h3 id="preset-17-lighthouse_loot">Preset 17: Lighthouse_Loot</h3>
+<blockquote>
+<p>Used by: Lighthouses (no key)</p>
+</blockquote>
+<p><strong>Base Hierarchy:</strong></p>
+<pre><code>ROOT: Lighthouse_Loot (random-pick, 3–6 picks)
+  ├── LH_Navigation (90%, 1–2) → Compass, Binoculars, Battery, Flashlight
+  ├── LH_Fishing (80%, 1–2) → FishingRod, Hook, Rope, Bait
+  ├── LH_GebsGear (60%, 1–2) → 15 Gebs rods/knives/tackle/net/repair kit
+  ├── LH_GebsBait (70%, 1–3) → 12 Gebs spinners/lures/bugs
+  ├── LH_GebsClothing (35%, 1–2) → 10 Gebs fishing hats/shirts/gloves
+  ├── LH_Survival (70%, 1–2) → Raincoat, WaterBottle, Matchbox, DuctTape
+  └── LH_Weapons (30%, 1–1) → FlareGun, Roadflare
+</code></pre>
+<p><strong>Item definitions:</strong> 51</p>
+<hr>
+<h3 id="preset-18-bunker_loot">Preset 18: Bunker_Loot</h3>
+<blockquote>
+<p>Used by: Underground Bunker (Black Key required)</p>
+</blockquote>
+<p><strong>Base Hierarchy:</strong></p>
+<pre><code>ROOT: Bunker_Loot (random-pick, 2–4 picks)
+  ├── Bunker_WeaponsElite (75%, 1–1) → AWM, Alligator, DVL10, M300, M60
+  ├── Bunker_GearElite (85%, 1–2) → NVGoggles, PlateCarrier + attachments
+  ├── Bunker_Valuables (60%, 1–2) → Gold Bar, Silver Bar
+  └── Bunker_MedSupplies (50%, 1–1) → SurgicalKit, AntiChemInjector
+</code></pre>
+<p><strong>Item definitions:</strong> 13</p>
+<p><strong>Weapons detail:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Preset Name</th>
+<th>DayZ Classname</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BK_AWM</td>
+<td><code>SNAFU_AWM_GUN</code></td>
+<td>Bolt-action sniper (top-tier)</td>
+</tr>
+<tr>
+<td>BK_Alligator</td>
+<td><code>SNAFUAlligator</code></td>
+<td>Semi-auto sniper</td>
+</tr>
+<tr>
+<td>BK_DVL10</td>
+<td><code>SNAFUDVL10M2</code></td>
+<td>Compact sniper</td>
+</tr>
+<tr>
+<td>BK_M300</td>
+<td><code>SNAFU_M300BK</code></td>
+<td>High-caliber sniper</td>
+</tr>
+<tr>
+<td>BK_M60</td>
+<td><code>SNAFU_M60</code></td>
+<td>Heavy machine gun</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h3 id="preset-19-zombie_nbc">Preset 19: Zombie_NBC</h3>
+<blockquote>
+<p>Used by: NBC zombies (Yellow/Grey suits)</p>
+</blockquote>
+<pre><code>ROOT: Zombie_NBC_Cargo → PurificationTablets, Disinfectant, NBCFilter, Epinephrine
+ROOT: Zombie_NBC_Clothing → NBC full suit (jacket, pants, boots, gloves, hood)
+</code></pre>
+<p><strong>Item definitions:</strong> 9</p>
+<hr>
+<h3 id="preset-20-zombie_military">Preset 20: Zombie_Military</h3>
+<blockquote>
+<p>Used by: Patrol/Soldier zombies</p>
+</blockquote>
+<pre><code>ROOT: Zombie_Military_Cargo → 9mm ammo, 5.56 ammo, bandage, smoke grenade, roadflare
+ROOT: Zombie_Military_Clothing → TTSKO outfit (pants, jacket, boots, gloves)
+</code></pre>
+<p><strong>Item definitions:</strong> 9</p>
+<hr>
+<h3 id="preset-21-zombie_firefighter">Preset 21: Zombie_Firefighter</h3>
+<blockquote>
+<p>Used by: Firefighter zombies</p>
+</blockquote>
+<pre><code>ROOT: Zombie_Firefighter_Cargo → Bandage, Battery, Matchbox, Rope
+ROOT: Zombie_Firefighter_Clothing → Fire outfit (helmet, jacket, pants, boots)
+</code></pre>
+<p><strong>Item definitions:</strong> 8</p>
+<hr>
+<h2 id="7-zombie-loot">7. Zombie Loot</h2>
+<p>Zombies are configured in <code>ZombieLoot.json</code>. All 3 are <strong>enabled</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Zombie Type</th>
+<th>Classnames</th>
+<th>Clear Cargo?</th>
+<th>Clear Attachments?</th>
+<th>Cargo Preset</th>
+<th>Clothing Preset</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NBC</td>
+<td><code>ZmbM_NBC_Yellow</code>, <code>ZmbM_NBC_Grey</code></td>
+<td>Yes</td>
+<td>Yes</td>
+<td><code>Zombie_NBC_Cargo</code></td>
+<td><code>Zombie_NBC_Clothing</code></td>
+</tr>
+<tr>
+<td>Military</td>
+<td><code>ZmbM_PatrolNormal_Base</code>, <code>ZmbM_SoldierNormal</code>, <code>ZmbM_usSoldier_normal_Base</code></td>
+<td>Yes</td>
+<td>Yes</td>
+<td><code>Zombie_Military_Cargo</code></td>
+<td><code>Zombie_Military_Clothing</code></td>
+</tr>
+<tr>
+<td>Firefighter</td>
+<td><code>ZmbM_FirefighterNormal</code></td>
+<td>Yes</td>
+<td>Yes</td>
+<td><code>Zombie_Firefighter_Cargo</code></td>
+<td><code>Zombie_Firefighter_Clothing</code></td>
+</tr>
+</tbody>
+</table>
+<p>All use <code>includeChildClasses: 1</code> (affects child zombie variants too).</p>
+<hr>
+<h2 id="8-hoverloot-ui">8. HoverLoot UI</h2>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Loot Preview Timer</td>
+<td>0.2 seconds</td>
+</tr>
+<tr>
+<td>Background Color</td>
+<td>Semi-transparent red (A:120, R:255, G:50, B:50)</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="9-how-it-works--mechanics">9. How It Works — Mechanics</h2>
+<h3 id="loot-selection-flow">Loot Selection Flow</h3>
+<ol>
+<li>Player opens a chest → system looks up the chest's <code>lootPreset</code> in config.json</li>
+<li>Finds the matching preset list in ItemPresets.json</li>
+<li>Evaluates all <code>root: 1</code> base entries in that preset</li>
+<li>For each root entry:
+<ul>
+<li>Rolls <code>chance</code> — if it fails, skip entirely</li>
+<li>Picks <code>minSpawnTries</code> to <code>maxSpawnTries</code> items from its <code>items[]</code> list</li>
+<li>If <code>individualChance: 1</code> → rolls each item independently (random pick)</li>
+<li>If <code>individualChance: 0</code> → tries to give all items in the list</li>
+</ul>
+</li>
+<li>If a selected &quot;item&quot; is actually another sub-preset name (matches a <code>base[]</code> entry), recurse into it</li>
+<li>If it's a leaf item (matches an <code>items[]</code> definition), spawn the actual DayZ item</li>
+</ol>
+<h3 id="key-mechanics">Key Mechanics</h3>
+<ul>
+<li>Keys are checked before opening — if <code>keys[]</code> is set and <code>displayRequiredKeys: 1</code>, player sees what key is needed</li>
+<li>Key success rate is per-key config (most are 100%, Prison is 85%, Castle is 90%)</li>
+<li>Keys take damage on use (<code>keyDamagePerUse</code> setting)</li>
+<li>Keys are <strong>not</strong> deleted when ruined (<code>deleteOnRuined: 0</code>)</li>
+</ul>
+<h3 id="spawn-blocking">Spawn Blocking</h3>
+<ul>
+<li>Chests will not spawn within 50m of a <code>TerritoryFlag</code></li>
+<li>Chests will not respawn if a player is within 30m</li>
+</ul>
+<h3 id="loot-respawn">Loot Respawn</h3>
+<ul>
+<li>After being looted, chests respawn on a timer (varies by chest type)</li>
+<li>Some chests save their state over server restart (<code>saveOpenedChestsOverRestart</code>)</li>
+</ul>
+<hr>
+<h2 id="quick-reference--spawn-counts-by-type">Quick Reference — Spawn Counts by Type</h2>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Total Spawns</th>
+<th>Chests</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Loot Containers</strong></td>
+<td><strong>619</strong></td>
+<td>Stashes(150) + Industrial(150) + Hospitals(125) + Fishing(125) + Supermarkets(75) + Churches(75) + Schools(50) + Bunker(50) + Firefighters(40) + Military(30) + Greenhouses(27) + Offices(25) + Farms(25) + Police(20) + Prison(20) + Medical Stims(15) + Hunting(14) + Castles(10) + Wrecks(10) + Lighthouses(8)</td>
+</tr>
+<tr>
+<td><strong>Locked (Key Required)</strong></td>
+<td><strong>185</strong></td>
+<td>Firefighters(40) + Military(30) + Bunker(50) + Police(20) + Prison(20) + Medical Stims(15) + Castles(10)</td>
+</tr>
+<tr>
+<td><strong>Unlocked (Free Loot)</strong></td>
+<td><strong>434</strong></td>
+<td>Everything else</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<p><em>This document is auto-generated from the LBmaster configuration files. To update, regenerate after config changes.</em></p>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          SUDO DayZ Servers &middot; Generated from the <a href="https://github.com/DillanStep/SUDO-Server-Wiki/wiki">server wiki</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

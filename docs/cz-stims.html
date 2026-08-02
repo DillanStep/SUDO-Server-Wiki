@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Cz Stims | SUDO DayZ Server Wiki </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Cz Stims | SUDO DayZ Server Wiki ">
+      
+      <meta name="description" content="SUDO DayZ server documentation - Cz Stims">
+      <link rel="icon" href="../images/favicon.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.png" alt="SUDO Servers">
+            SUDO Servers
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="cz-stims">Cz Stims</h1>
+
+<h2 id="mod-info">Mod Info</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Author</strong></td>
+<td>Cookup</td>
+<td><strong>File Size</strong></td>
+<td>18.5 MB</td>
+</tr>
+<tr>
+<td><strong>Workshop</strong></td>
+<td><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=CZstims">Steam Workshop</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Discord</strong></td>
+<td><a href="https://discord.gg/MGyuavavGN">discord.gg/MGyuavavGN</a></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="stim-overview--by-tier">Stim Overview — By Tier</h2>
+<p>Stims are organized into three tiers reflecting their power and crafting complexity. Higher tiers require rarer ingredients or multi-step crafting.</p>
+<h3 id="t1--basic-compounds">T1 — Basic Compounds</h3>
+<table>
+<thead>
+<tr>
+<th>Color</th>
+<th>Name</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🔵 Blue</td>
+<td><strong>Glassgrip Injector</strong></td>
+<td>Max stamina, -20 shock. Steady aim for sharpshooters.</td>
+</tr>
+<tr>
+<td>🟤 Brown</td>
+<td><strong>Coagulin Shot</strong></td>
+<td>Removes all bleeding sources instantly. Doesn't heal — just buys time.</td>
+</tr>
+<tr>
+<td>🟢 Green</td>
+<td><strong>Immunex Serum</strong></td>
+<td>Clears all active modifiers (sickness, infection, etc.), +15 HP, max stamina, activates painkillers.</td>
+</tr>
+<tr>
+<td>🟠 Orange</td>
+<td><strong>Frenzy Dose</strong></td>
+<td>+60 shock, activates epinephrine. Combat adrenaline spike for aggressive pushes.</td>
+</tr>
+<tr>
+<td>🩷 Pink</td>
+<td><strong>Stabilin Pop</strong></td>
+<td>Activates epinephrine + painkillers, -30 shock. Reduces weapon sway and improves recoil control.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="t2--advanced-stims">T2 — Advanced Stims</h3>
+<table>
+<thead>
+<tr>
+<th>Color</th>
+<th>Name</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🟣 Purple</td>
+<td><strong>Overdrive Cartridge</strong></td>
+<td>+50 shock, activates epinephrine, but <strong>costs 10 HP</strong>. High risk, high reward.</td>
+</tr>
+<tr>
+<td>🔴 Red</td>
+<td><strong>Redline Injector</strong></td>
+<td>Full health restore (100 HP), activates painkillers. The go-to combat medic stim.</td>
+</tr>
+<tr>
+<td>🟡 Yellow</td>
+<td><strong>Crutchstick Booster</strong></td>
+<td>Max water &amp; energy, -25 shock, +1.5 heat comfort. Keeps you moving in the cold.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="t3--ultra-stim">T3 — Ultra Stim</h3>
+<table>
+<thead>
+<tr>
+<th>Color</th>
+<th>Name</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>⚫ Black</td>
+<td><strong>Blackout Synth</strong></td>
+<td>Full health restore, +25 shock, max stamina/water/energy, activates painkillers. The ultimate emergency override.</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Shock Note:</strong> +shock values mean the stim <em>adds</em> shock resistance, making you harder to knock unconscious. Too much at once can still knock you out — use wisely.</p>
+</blockquote>
+<hr>
+<h2 id="-cz-injector-case">🧳 CZ Injector Case</h2>
+<p>A 2×2 compact field injector case with modular, pressure-sealed slots. Holds up to <strong>16 medical items</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Slot Type</th>
+<th>Count</th>
+<th>Accepts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Injector</td>
+<td>9</td>
+<td>Any CZ Stim (Black, Blue, Brown, Green, Orange, Pink, Purple, Red, Yellow)</td>
+</tr>
+<tr>
+<td>Epipen</td>
+<td>3</td>
+<td>Epinephrine Auto-Injector</td>
+</tr>
+<tr>
+<td>Morphine</td>
+<td>2</td>
+<td>Morphine Auto-Injector</td>
+</tr>
+<tr>
+<td>PO-X</td>
+<td>2</td>
+<td>PO-X Antidote (AntiChemInjector)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Crafting:</strong> Black Boonie Hat + Metal Wire → CZ Injector Case</p>
+<hr>
+<h2 id="-crafting-recipes">⚗️ Crafting Recipes</h2>
+<p>All stim recipes are <strong>hands-only instant craft</strong> (1.5s animation) — no crafting station required. Combine two vanilla medical items to produce a colored stim.</p>
+<h3 id="t1-recipes--basic-compounds">T1 Recipes — Basic Compounds</h3>
+<table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Ingredient 1</th>
+<th>Ingredient 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🔵 <strong>Blue</strong> — Glassgrip Injector</td>
+<td>Epinephrine</td>
+<td>Epinephrine</td>
+</tr>
+<tr>
+<td>🟤 <strong>Brown</strong> — Coagulin Shot</td>
+<td>Morphine</td>
+<td>Morphine</td>
+</tr>
+<tr>
+<td>🟢 <strong>Green</strong> — Immunex Serum</td>
+<td>PO-X Antidote</td>
+<td>PO-X Antidote</td>
+</tr>
+<tr>
+<td>🟠 <strong>Orange</strong> — Frenzy Dose</td>
+<td>Morphine</td>
+<td>Epinephrine</td>
+</tr>
+<tr>
+<td>🩷 <strong>Pink</strong> — Stabilin Pop</td>
+<td>Epinephrine</td>
+<td>Morphine</td>
+</tr>
+</tbody>
+</table>
+<h3 id="t2-recipes--advanced-stims">T2 Recipes — Advanced Stims</h3>
+<table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Ingredient 1</th>
+<th>Ingredient 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🔴 <strong>Red</strong> — Redline Injector</td>
+<td>Morphine</td>
+<td>PO-X Antidote</td>
+</tr>
+<tr>
+<td>🟣 <strong>Purple</strong> — Overdrive Cartridge</td>
+<td>Epinephrine</td>
+<td>PO-X Antidote</td>
+</tr>
+<tr>
+<td>🟡 <strong>Yellow</strong> — Crutchstick Booster</td>
+<td>PO-X Antidote</td>
+<td>Epinephrine</td>
+</tr>
+</tbody>
+</table>
+<h3 id="t3-recipe--ultra-stim">T3 Recipe — Ultra Stim</h3>
+<table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Ingredient 1</th>
+<th>Ingredient 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>⚫ <strong>Black</strong> — Blackout Synth</td>
+<td>CZ_Stim_Pink</td>
+<td>PO-X Antidote</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Note:</strong> The Black stim requires a <strong>crafted Pink stim</strong> as an ingredient, making it a two-step craft — the rarest and most powerful stim in the system.</p>
+</blockquote>
+<h3 id="utility-recipe">Utility Recipe</h3>
+<table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Ingredient 1</th>
+<th>Ingredient 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🧳 <strong>Injector Case</strong></td>
+<td>BoonieHat_Black</td>
+<td>MetalWire</td>
+</tr>
+</tbody>
+</table>
+<h3 id="crafting-ingredient-matrix">Crafting Ingredient Matrix</h3>
+<pre><code>                 Epinephrine    Morphine    PO-X Antidote
+Epinephrine         Blue        Orange         Purple
+Morphine            Pink         Brown          Red
+PO-X Antidote      Yellow        —             Green
+</code></pre>
+<p><strong>T3 special:</strong> Pink Stim + PO-X Antidote → Black</p>
+<hr>
+<h2 id="zombie-spawn-info">Zombie Spawn Info</h2>
+<p>CZ Stims spawn on <strong>medical zombie types</strong> as cargo loot through the <code>medicalsStims</code> random preset.</p>
+<h3 id="spawn-preset">Spawn Preset</h3>
+<p><strong>Preset name:</strong> <code>medicalsStims</code><br>
+<strong>Spawn chance:</strong> 66% that a qualifying zombie carries this loot pool<br>
+<strong>Per-item chance:</strong> 5% for each stim (equal weight across all 9 colors + case)</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Chance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CZ_Stim_Black</td>
+<td>5%</td>
+</tr>
+<tr>
+<td>CZ_Stim_Blue</td>
+<td>5%</td>
+</tr>
+<tr>
+<td>CZ_Stim_Brown</td>
+<td>5%</td>
+</tr>
+<tr>
+<td>CZ_Stim_Green</td>
+<td>5%</td>
+</tr>
+<tr>
+<td>CZ_Stim_Orange</td>
+<td>5%</td>
+</tr>
+<tr>
+<td>CZ_Stim_Pink</td>
+<td>5%</td>
+</tr>
+<tr>
+<td>CZ_Stim_Purple</td>
+<td>5%</td>
+</tr>
+<tr>
+<td>CZ_Stim_Red</td>
+<td>5%</td>
+</tr>
+<tr>
+<td>CZ_Stim_Yellow</td>
+<td>5%</td>
+</tr>
+<tr>
+<td>CZ_Stim_Case</td>
+<td>5%</td>
+</tr>
+</tbody>
+</table>
+<h3 id="zombie-types-that-carry-stims">Zombie Types That Carry Stims</h3>
+<p>These medical zombies can spawn with CZ Stims in their cargo:</p>
+<table>
+<thead>
+<tr>
+<th>Zombie Classname</th>
+<th>Description</th>
+<th>Also Carries</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ZmbF_DoctorSkinny</td>
+<td>Female Doctor</td>
+<td>toolsMedic, hatsMedic</td>
+</tr>
+<tr>
+<td>ZmbF_NurseFat</td>
+<td>Female Nurse</td>
+<td>toolsMedic</td>
+</tr>
+<tr>
+<td>ZmbF_ParamedicNormal_Blue</td>
+<td>Female Paramedic (Blue)</td>
+<td>toolsMedic, medicalsAdvanced</td>
+</tr>
+<tr>
+<td>ZmbF_ParamedicNormal_Green</td>
+<td>Female Paramedic (Green)</td>
+<td>toolsMedic, medicalsAdvanced</td>
+</tr>
+<tr>
+<td>ZmbF_ParamedicNormal_Red</td>
+<td>Female Paramedic (Red)</td>
+<td>toolsMedic</td>
+</tr>
+<tr>
+<td>ZmbF_PatientOld</td>
+<td>Female Patient</td>
+<td>toolsMedic</td>
+</tr>
+<tr>
+<td>ZmbM_DoctorFat</td>
+<td>Male Doctor</td>
+<td>toolsMedic, hatsMedic</td>
+</tr>
+<tr>
+<td>ZmbM_ParamedicNormal_Black</td>
+<td>Male Paramedic (Black)</td>
+<td>toolsMedic</td>
+</tr>
+<tr>
+<td>ZmbM_ParamedicNormal_Blue</td>
+<td>Male Paramedic (Blue)</td>
+<td>toolsMedic</td>
+</tr>
+<tr>
+<td>ZmbM_ParamedicNormal_Green</td>
+<td>Male Paramedic (Green)</td>
+<td>toolsMedic</td>
+</tr>
+<tr>
+<td>ZmbM_ParamedicNormal_Red</td>
+<td>Male Paramedic (Red)</td>
+<td>toolsMedic</td>
+</tr>
+<tr>
+<td>ZmbM_PatientSkinny</td>
+<td>Male Patient</td>
+<td>toolsMedic</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Tip:</strong> Look for medical zombies around hospitals, clinics, and medical buildings. Paramedics in Blue and Green have the best loot tables — they carry both advanced medical supplies AND stims.</p>
+</blockquote>
+<hr>
+<h3 id="item-specs">Item Specs</h3>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Stims</th>
+<th>Case</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Size</td>
+<td>1×2</td>
+<td>2×2</td>
+</tr>
+<tr>
+<td>Weight</td>
+<td>60g</td>
+<td>150g</td>
+</tr>
+<tr>
+<td>Base Class</td>
+<td>Epinephrine</td>
+<td>Inventory_Base</td>
+</tr>
+<tr>
+<td>Sound Impact</td>
+<td>Plastic</td>
+<td>Plastic</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="stim-tier-guide">Stim Tier Guide</h2>
+<h3 id="t1--basic-compounds-easy-to-craft">T1 — Basic Compounds (Easy to Craft)</h3>
+<ul>
+<li>🔵 <strong>Blue</strong> — Max stamina + reduced shock. Run and gun.</li>
+<li>🟤 <strong>Brown</strong> — Stops all bleeding instantly. Emergency bandage replacement.</li>
+<li>🟢 <strong>Green</strong> — Clears all diseases/infections. The cure-all.</li>
+<li>🟠 <strong>Orange</strong> — Big shock boost + epinephrine. Push aggressively.</li>
+<li>🩷 <strong>Pink</strong> — Epinephrine + painkillers + shock reduction. Steady aim.</li>
+</ul>
+<h3 id="t2--advanced-stims-requires-po-x-antidote">T2 — Advanced Stims (Requires PO-X Antidote)</h3>
+<ul>
+<li>🟣 <strong>Purple</strong> — Shock + epinephrine, but costs 10 HP. Risky.</li>
+<li>🔴 <strong>Red</strong> — Full HP, painkillers. Best pure heal.</li>
+<li>🟡 <strong>Yellow</strong> — Max food/water + warmth. Long-haul survival.</li>
+</ul>
+<h3 id="t3--ultra-stim-two-step-craft">T3 — Ultra Stim (Two-Step Craft)</h3>
+<ul>
+<li>⚫ <strong>Black</strong> — Full HP + shock + stamina + water + energy + painkillers. Best overall, hardest to craft (requires Pink stim → then combine with PO-X).</li>
+</ul>
+<hr>
+<h2 id="faq">FAQ</h2>
+<p><strong>Q: What does &quot;+shock&quot; mean? Will it knock me out?</strong><br>
+A: Shock in DayZ determines consciousness. Adding shock resistance makes you harder to knock out from hits. However, stacking too much stimulant shock at once can have the opposite effect — moderation matters.</p>
+<p><strong>Q: Is CZ Stims compatible with InediaPain?</strong><br>
+A: Not officially tested. If you run into issues, report them on the <a href="https://discord.gg/MGyuavavGN">Discord</a>.</p>
+<p><strong>Q: Can I find stims without crafting?</strong><br>
+A: Yes — all 9 stims and the injector case can drop from medical zombies (doctors, nurses, paramedics, patients). See the Zombie Spawn Info section above.</p>
+<hr>
+<h2 id="quick-reference--classnames">Quick Reference — Classnames</h2>
+<p>For server admins and traders:</p>
+<pre><code>CZ_Stim_Black
+CZ_Stim_Blue
+CZ_Stim_Brown
+CZ_Stim_Green
+CZ_Stim_Orange
+CZ_Stim_Pink
+CZ_Stim_Purple
+CZ_Stim_Red
+CZ_Stim_Yellow
+CZ_Stim_Case
+</code></pre>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          SUDO DayZ Servers &middot; Generated from the <a href="https://github.com/DillanStep/SUDO-Server-Wiki/wiki">server wiki</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Vehicle Settings | SUDO DayZ Server Wiki </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Vehicle Settings | SUDO DayZ Server Wiki ">
+      
+      <meta name="description" content="SUDO DayZ server documentation - Vehicle Settings">
+      <link rel="icon" href="../images/favicon.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.png" alt="SUDO Servers">
+            SUDO Servers
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="vehicle-settings">Vehicle Settings</h1>
+
+<h2 id="core-vehicle-mechanics">Core Vehicle Mechanics</h2>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Key Required to Start</td>
+<td>Yes</td>
+<td>vehicles require a key to start</td>
+</tr>
+<tr>
+<td>Require All Doors</td>
+<td>No</td>
+<td>all doors needed to lock vehicle</td>
+</tr>
+<tr>
+<td>Locked Vehicle Inventory Access</td>
+<td>No</td>
+<td>access inventory of locked vehicles</td>
+</tr>
+<tr>
+<td>Vehicle Towing</td>
+<td>No</td>
+<td>whether vehicles can tow each other</td>
+</tr>
+<tr>
+<td>Vehicle Damage Disabled</td>
+<td>No</td>
+<td>completely disable vehicle damage</td>
+</tr>
+<tr>
+<td>Fuel Consumption</td>
+<td>100</td>
+<td>% of default fuel consumption rate</td>
+</tr>
+<tr>
+<td>Vehicle Covers</td>
+<td>Yes</td>
+<td>vehicles can be covered/hidden</td>
+</tr>
+</tbody>
+</table>
+<h2 id="key--lock-system">Key &amp; Lock System</h2>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Key Pairing Mode</td>
+<td>2</td>
+<td>0 = off, 1 = one-time, 2 = reusable</td>
+</tr>
+<tr>
+<td>Master Key Uses</td>
+<td>20</td>
+<td>number of times a master key can pair</td>
+</tr>
+<tr>
+<td>Can Pick Lock</td>
+<td>Yes</td>
+<td>whether vehicle locks can be picked</td>
+</tr>
+<tr>
+<td>Pick Lock Chance</td>
+<td>15</td>
+<td>% chance of successful lock pick</td>
+</tr>
+<tr>
+<td>Pick Lock Time</td>
+<td>120</td>
+<td>seconds to attempt picking a lock</td>
+</tr>
+<tr>
+<td>Pick Lock Tool Damage</td>
+<td>25</td>
+<td>% damage to lockpick per attempt</td>
+</tr>
+</tbody>
+</table>
+<h2 id="damage-multipliers">Damage Multipliers</h2>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Crew Damage Multiplier</td>
+<td>0.25</td>
+<td>damage multiplier for vehicle occupants</td>
+</tr>
+<tr>
+<td>Speed Damage Multiplier</td>
+<td>0.25</td>
+<td>damage from high-speed impacts</td>
+</tr>
+<tr>
+<td>Roadkill Damage Multiplier</td>
+<td>0.25</td>
+<td>damage dealt by running over players</td>
+</tr>
+<tr>
+<td>Min Collision Speed</td>
+<td>60</td>
+<td>km/h — minimum speed for collision damage</td>
+</tr>
+</tbody>
+</table>
+<h2 id="vehicle-garage">Vehicle Garage</h2>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Garage System</td>
+<td>Yes</td>
+<td>vehicle storage available</td>
+</tr>
+<tr>
+<td>Max Stored Vehicles</td>
+<td>10</td>
+<td>maximum vehicles in garage</td>
+</tr>
+<tr>
+<td>Garage Search Radius</td>
+<td>50</td>
+<td>meters — range to find vehicles for storing</td>
+</tr>
+<tr>
+<td>Max Retrieve Distance</td>
+<td>150</td>
+<td>meters — max distance to retrieve vehicle</td>
+</tr>
+<tr>
+<td>Store With Cargo</td>
+<td>Yes</td>
+<td>vehicles can be stored with items inside</td>
+</tr>
+<tr>
+<td>Key Required to Store</td>
+<td>Yes</td>
+<td>need vehicle key to store it</td>
+</tr>
+</tbody>
+</table>
+<h2 id="vehicle-flip--push">Vehicle Flip &amp; Push</h2>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Flip Locked Vehicles</td>
+<td>Yes</td>
+<td>can flip locked vehicles</td>
+</tr>
+<tr>
+<td>Wrench Damage Per Use</td>
+<td>25</td>
+<td>damage to wrench when flipping</td>
+</tr>
+<tr>
+<td>Push Vehicles</td>
+<td>Yes</td>
+<td>can push vehicles</td>
+</tr>
+<tr>
+<td>Push Strength</td>
+<td>1.5</td>
+<td>push force multiplier</td>
+</tr>
+<tr>
+<td>Push Depletes Stamina</td>
+<td>Yes</td>
+<td>pushing uses stamina</td>
+</tr>
+<tr>
+<td>Push Locked Vehicle</td>
+<td>Yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<p><em>Auto-generated from server configs on 2026-03-29 08:15. Do not edit manually — changes will be overwritten.</em></p>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          SUDO DayZ Servers &middot; Generated from the <a href="https://github.com/DillanStep/SUDO-Server-Wiki/wiki">server wiki</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
